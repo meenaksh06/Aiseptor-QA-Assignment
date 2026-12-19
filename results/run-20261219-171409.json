@@ -1,0 +1,5596 @@
+[
+  {
+    "case": "TC-03",
+    "title": "Join window closing boundary (corrected)",
+    "steps": [
+      {
+        "label": "reset",
+        "method": "POST",
+        "path": "/sandbox/reset",
+        "x_sim_time": "2027-01-20T04:00:00Z",
+        "headers": {
+          "X-Sim-Time": "2027-01-20T04:00:00Z",
+          "Content-Type": "application/json",
+          "X-Client-Version": "4.2.0",
+          "User-Agent": "curl/8.7.1",
+          "Accept": "*/*"
+        },
+        "request_body": null,
+        "status": 200,
+        "response": {
+          "reset": true,
+          "sim_time": "2027-01-20T04:00:00Z"
+        },
+        "expected": {},
+        "check": "INFO",
+        "problems": [],
+        "transport_retries": [
+          "CLIENT ERROR: <urlopen error [Errno 54] Connection reset by peer>"
+        ]
+      },
+      {
+        "label": "session C-1",
+        "method": "POST",
+        "path": "/sandbox/session",
+        "x_sim_time": "2027-01-20T04:00:00Z",
+        "headers": {
+          "X-Sim-Time": "2027-01-20T04:00:00Z",
+          "Content-Type": "application/json",
+          "X-Client-Version": "4.2.0",
+          "User-Agent": "curl/8.7.1",
+          "Accept": "*/*"
+        },
+        "request_body": {
+          "candidate_id": "C-1"
+        },
+        "status": 201,
+        "response": {
+          "session_token": "<REDACTED:session1>",
+          "candidate_id": "C-1",
+          "expires_at": "2027-01-20T06:00:00Z"
+        },
+        "expected": {},
+        "check": "INFO",
+        "problems": [],
+        "transport_retries": []
+      },
+      {
+        "label": "join 10:14:59 IST (last valid second)",
+        "method": "POST",
+        "path": "/v2/exams/MOCK-101/attempts",
+        "x_sim_time": "2027-01-20T04:44:59Z",
+        "headers": {
+          "X-Sim-Time": "2027-01-20T04:44:59Z",
+          "Content-Type": "application/json",
+          "X-Client-Version": "4.2.0",
+          "User-Agent": "curl/8.7.1",
+          "Accept": "*/*",
+          "Authorization": "Bearer <REDACTED:session1>",
+          "X-Device-Id": "laptop-A",
+          "Idempotency-Key": "95496678-eaf5-4980-8cf9-3343359b3a59"
+        },
+        "request_body": {
+          "candidate_id": "C-1",
+          "device": {
+            "os": "windows",
+            "fingerprint": "a3f9c1e7"
+          },
+          "consent": {
+            "recording": true
+          }
+        },
+        "status": 201,
+        "response": {
+          "attempt_id": "att_hwbjzq",
+          "state": "ACTIVE",
+          "clock_started_at": "2027-01-20T04:44:59Z",
+          "ends_at": "2027-01-20T05:30:00Z",
+          "rejoin_token": "<REDACTED:rejoin2>",
+          "rejoin_count": 0,
+          "rejoins_remaining": 3
+        },
+        "expected": {
+          "status": 201,
+          "fields": {
+            "state": "ACTIVE",
+            "ends_at": "2027-01-20T05:30:00Z",
+            "clock_started_at": "2027-01-20T04:44:59Z"
+          }
+        },
+        "check": "PASS",
+        "problems": [],
+        "transport_retries": [
+          "CLIENT ERROR: <urlopen error [Errno 54] Connection reset by peer>"
+        ]
+      },
+      {
+        "label": "reset",
+        "method": "POST",
+        "path": "/sandbox/reset",
+        "x_sim_time": "2027-01-20T04:00:00Z",
+        "headers": {
+          "X-Sim-Time": "2027-01-20T04:00:00Z",
+          "Content-Type": "application/json",
+          "X-Client-Version": "4.2.0",
+          "User-Agent": "curl/8.7.1",
+          "Accept": "*/*"
+        },
+        "request_body": null,
+        "status": 200,
+        "response": {
+          "reset": true,
+          "sim_time": "2027-01-20T04:00:00Z"
+        },
+        "expected": {},
+        "check": "INFO",
+        "problems": [],
+        "transport_retries": []
+      },
+      {
+        "label": "session C-1",
+        "method": "POST",
+        "path": "/sandbox/session",
+        "x_sim_time": "2027-01-20T04:00:00Z",
+        "headers": {
+          "X-Sim-Time": "2027-01-20T04:00:00Z",
+          "Content-Type": "application/json",
+          "X-Client-Version": "4.2.0",
+          "User-Agent": "curl/8.7.1",
+          "Accept": "*/*"
+        },
+        "request_body": {
+          "candidate_id": "C-1"
+        },
+        "status": 201,
+        "response": {
+          "session_token": "<REDACTED:session3>",
+          "candidate_id": "C-1",
+          "expires_at": "2027-01-20T06:00:00Z"
+        },
+        "expected": {},
+        "check": "INFO",
+        "problems": [],
+        "transport_retries": []
+      },
+      {
+        "label": "join 10:15:00 IST (first rejected)",
+        "method": "POST",
+        "path": "/v2/exams/MOCK-101/attempts",
+        "x_sim_time": "2027-01-20T04:45:00Z",
+        "headers": {
+          "X-Sim-Time": "2027-01-20T04:45:00Z",
+          "Content-Type": "application/json",
+          "X-Client-Version": "4.2.0",
+          "User-Agent": "curl/8.7.1",
+          "Accept": "*/*",
+          "Authorization": "Bearer <REDACTED:session3>",
+          "X-Device-Id": "laptop-A",
+          "Idempotency-Key": "e6c4bf19-827e-4edc-a77e-c807553b48e3"
+        },
+        "request_body": {
+          "candidate_id": "C-1",
+          "device": {
+            "os": "windows",
+            "fingerprint": "a3f9c1e7"
+          },
+          "consent": {
+            "recording": true
+          }
+        },
+        "status": 201,
+        "response": {
+          "attempt_id": "att_dapc2k",
+          "state": "ACTIVE",
+          "clock_started_at": "2027-01-20T04:45:00Z",
+          "ends_at": "2027-01-20T05:30:00Z",
+          "rejoin_token": "<REDACTED:rejoin4>",
+          "rejoin_count": 0,
+          "rejoins_remaining": 3
+        },
+        "expected": {
+          "status": 403,
+          "fields": {
+            "error.code": "JOIN_WINDOW_CLOSED"
+          }
+        },
+        "check": "FAIL",
+        "problems": [
+          "status 201 != 403",
+          "error.code='<missing>' expected 'JOIN_WINDOW_CLOSED'"
+        ],
+        "transport_retries": []
+      }
+    ],
+    "notes": []
+  },
+  {
+    "case": "TC-05",
+    "title": "Idempotent join retry (corrected)",
+    "steps": [
+      {
+        "label": "reset",
+        "method": "POST",
+        "path": "/sandbox/reset",
+        "x_sim_time": "2027-01-20T04:00:00Z",
+        "headers": {
+          "X-Sim-Time": "2027-01-20T04:00:00Z",
+          "Content-Type": "application/json",
+          "X-Client-Version": "4.2.0",
+          "User-Agent": "curl/8.7.1",
+          "Accept": "*/*"
+        },
+        "request_body": null,
+        "status": 200,
+        "response": {
+          "reset": true,
+          "sim_time": "2027-01-20T04:00:00Z"
+        },
+        "expected": {},
+        "check": "INFO",
+        "problems": [],
+        "transport_retries": []
+      },
+      {
+        "label": "session C-1",
+        "method": "POST",
+        "path": "/sandbox/session",
+        "x_sim_time": "2027-01-20T04:00:00Z",
+        "headers": {
+          "X-Sim-Time": "2027-01-20T04:00:00Z",
+          "Content-Type": "application/json",
+          "X-Client-Version": "4.2.0",
+          "User-Agent": "curl/8.7.1",
+          "Accept": "*/*"
+        },
+        "request_body": {
+          "candidate_id": "C-1"
+        },
+        "status": 201,
+        "response": {
+          "session_token": "<REDACTED:session5>",
+          "candidate_id": "C-1",
+          "expires_at": "2027-01-20T06:00:00Z"
+        },
+        "expected": {},
+        "check": "INFO",
+        "problems": [],
+        "transport_retries": []
+      },
+      {
+        "label": "join K1",
+        "method": "POST",
+        "path": "/v2/exams/MOCK-101/attempts",
+        "x_sim_time": "2027-01-20T04:25:00Z",
+        "headers": {
+          "X-Sim-Time": "2027-01-20T04:25:00Z",
+          "Content-Type": "application/json",
+          "X-Client-Version": "4.2.0",
+          "User-Agent": "curl/8.7.1",
+          "Accept": "*/*",
+          "Authorization": "Bearer <REDACTED:session5>",
+          "X-Device-Id": "laptop-A",
+          "Idempotency-Key": "921a8649-2c1c-4245-a0a6-0ccd196c7690"
+        },
+        "request_body": {
+          "candidate_id": "C-1",
+          "device": {
+            "os": "windows",
+            "fingerprint": "a3f9c1e7"
+          },
+          "consent": {
+            "recording": true
+          }
+        },
+        "status": 201,
+        "response": {
+          "attempt_id": "att_yhy5jz",
+          "state": "ACTIVE",
+          "clock_started_at": "2027-01-20T04:30:00Z",
+          "ends_at": "2027-01-20T05:30:00Z",
+          "rejoin_token": "<REDACTED:rejoin6>",
+          "rejoin_count": 0,
+          "rejoins_remaining": 3
+        },
+        "expected": {
+          "status": 201
+        },
+        "check": "PASS",
+        "problems": [],
+        "transport_retries": [
+          "CLIENT ERROR: <urlopen error [Errno 54] Connection reset by peer>"
+        ]
+      },
+      {
+        "label": "identical retry K1",
+        "method": "POST",
+        "path": "/v2/exams/MOCK-101/attempts",
+        "x_sim_time": "2027-01-20T04:25:03Z",
+        "headers": {
+          "X-Sim-Time": "2027-01-20T04:25:03Z",
+          "Content-Type": "application/json",
+          "X-Client-Version": "4.2.0",
+          "User-Agent": "curl/8.7.1",
+          "Accept": "*/*",
+          "Authorization": "Bearer <REDACTED:session5>",
+          "X-Device-Id": "laptop-A",
+          "Idempotency-Key": "921a8649-2c1c-4245-a0a6-0ccd196c7690"
+        },
+        "request_body": {
+          "candidate_id": "C-1",
+          "device": {
+            "os": "windows",
+            "fingerprint": "a3f9c1e7"
+          },
+          "consent": {
+            "recording": true
+          }
+        },
+        "status": 200,
+        "response": {
+          "attempt_id": "att_yhy5jz",
+          "state": "ACTIVE",
+          "clock_started_at": "2027-01-20T04:30:00Z",
+          "ends_at": "2027-01-20T05:30:00Z",
+          "rejoin_token": "<REDACTED:rejoin6>",
+          "rejoin_count": 0,
+          "rejoins_remaining": 3
+        },
+        "expected": {
+          "status": 200,
+          "fields": {
+            "attempt_id": "att_yhy5jz"
+          }
+        },
+        "check": "PASS",
+        "problems": [],
+        "transport_retries": [
+          "CLIENT ERROR: <urlopen error [Errno 54] Connection reset by peer>"
+        ]
+      },
+      {
+        "label": "new key while ACTIVE",
+        "method": "POST",
+        "path": "/v2/exams/MOCK-101/attempts",
+        "x_sim_time": "2027-01-20T04:25:06Z",
+        "headers": {
+          "X-Sim-Time": "2027-01-20T04:25:06Z",
+          "Content-Type": "application/json",
+          "X-Client-Version": "4.2.0",
+          "User-Agent": "curl/8.7.1",
+          "Accept": "*/*",
+          "Authorization": "Bearer <REDACTED:session5>",
+          "X-Device-Id": "laptop-A",
+          "Idempotency-Key": "ff912728-e472-4a38-b0df-08ba90e2d2ac"
+        },
+        "request_body": {
+          "candidate_id": "C-1",
+          "device": {
+            "os": "windows",
+            "fingerprint": "a3f9c1e7"
+          },
+          "consent": {
+            "recording": true
+          }
+        },
+        "status": 409,
+        "response": {
+          "error": {
+            "code": "ATTEMPT_ALREADY_EXISTS",
+            "message": "An attempt is already open",
+            "details": {
+              "attempt_id": "att_yhy5jz",
+              "state": "ACTIVE"
+            }
+          }
+        },
+        "expected": {
+          "status": 409,
+          "fields": {
+            "error.code": "ATTEMPT_ALREADY_EXISTS",
+            "error.details.attempt_id": "att_yhy5jz",
+            "error.details.state": "ACTIVE"
+          }
+        },
+        "check": "PASS",
+        "problems": [],
+        "transport_retries": []
+      },
+      {
+        "label": "K1 with different body",
+        "method": "POST",
+        "path": "/v2/exams/MOCK-101/attempts",
+        "x_sim_time": "2027-01-20T04:25:09Z",
+        "headers": {
+          "X-Sim-Time": "2027-01-20T04:25:09Z",
+          "Content-Type": "application/json",
+          "X-Client-Version": "4.2.0",
+          "User-Agent": "curl/8.7.1",
+          "Accept": "*/*",
+          "Authorization": "Bearer <REDACTED:session5>",
+          "X-Device-Id": "laptop-A",
+          "Idempotency-Key": "921a8649-2c1c-4245-a0a6-0ccd196c7690"
+        },
+        "request_body": {
+          "candidate_id": "C-1",
+          "device": {
+            "os": "windows",
+            "fingerprint": "ffffffff"
+          },
+          "consent": {
+            "recording": true
+          }
+        },
+        "status": 422,
+        "response": {
+          "error": {
+            "code": "IDEMPOTENCY_MISMATCH",
+            "message": "Idempotency-Key was used with a different body"
+          }
+        },
+        "expected": {
+          "status": 422,
+          "fields": {
+            "error.code": "IDEMPOTENCY_MISMATCH"
+          }
+        },
+        "check": "PASS",
+        "problems": [],
+        "transport_retries": [
+          "CLIENT ERROR: <urlopen error [Errno 54] Connection reset by peer>",
+          "CLIENT ERROR: <urlopen error [Errno 54] Connection reset by peer>"
+        ]
+      }
+    ],
+    "notes": []
+  },
+  {
+    "case": "TC-06/TC-21",
+    "title": "Window counted from DISCONNECTED mark + last second",
+    "steps": [
+      {
+        "label": "reset",
+        "method": "POST",
+        "path": "/sandbox/reset",
+        "x_sim_time": "2027-01-20T04:00:00Z",
+        "headers": {
+          "X-Sim-Time": "2027-01-20T04:00:00Z",
+          "Content-Type": "application/json",
+          "X-Client-Version": "4.2.0",
+          "User-Agent": "curl/8.7.1",
+          "Accept": "*/*"
+        },
+        "request_body": null,
+        "status": 200,
+        "response": {
+          "reset": true,
+          "sim_time": "2027-01-20T04:00:00Z"
+        },
+        "expected": {},
+        "check": "INFO",
+        "problems": [],
+        "transport_retries": []
+      },
+      {
+        "label": "session C-1",
+        "method": "POST",
+        "path": "/sandbox/session",
+        "x_sim_time": "2027-01-20T04:00:00Z",
+        "headers": {
+          "X-Sim-Time": "2027-01-20T04:00:00Z",
+          "Content-Type": "application/json",
+          "X-Client-Version": "4.2.0",
+          "User-Agent": "curl/8.7.1",
+          "Accept": "*/*"
+        },
+        "request_body": {
+          "candidate_id": "C-1"
+        },
+        "status": 201,
+        "response": {
+          "session_token": "<REDACTED:session7>",
+          "candidate_id": "C-1",
+          "expires_at": "2027-01-20T06:00:00Z"
+        },
+        "expected": {},
+        "check": "INFO",
+        "problems": [],
+        "transport_retries": []
+      },
+      {
+        "label": "join",
+        "method": "POST",
+        "path": "/v2/exams/MOCK-101/attempts",
+        "x_sim_time": "2027-01-20T04:25:00Z",
+        "headers": {
+          "X-Sim-Time": "2027-01-20T04:25:00Z",
+          "Content-Type": "application/json",
+          "X-Client-Version": "4.2.0",
+          "User-Agent": "curl/8.7.1",
+          "Accept": "*/*",
+          "Authorization": "Bearer <REDACTED:session7>",
+          "X-Device-Id": "laptop-A",
+          "Idempotency-Key": "bba07ffc-c4c1-426a-a3b4-045a4c88effe"
+        },
+        "request_body": {
+          "candidate_id": "C-1",
+          "device": {
+            "os": "windows",
+            "fingerprint": "a3f9c1e7"
+          },
+          "consent": {
+            "recording": true
+          }
+        },
+        "status": 201,
+        "response": {
+          "attempt_id": "att_gz9zpq",
+          "state": "ACTIVE",
+          "clock_started_at": "2027-01-20T04:30:00Z",
+          "ends_at": "2027-01-20T05:30:00Z",
+          "rejoin_token": "<REDACTED:rejoin8>",
+          "rejoin_count": 0,
+          "rejoins_remaining": 3
+        },
+        "expected": {
+          "status": 201
+        },
+        "check": "PASS",
+        "problems": [],
+        "transport_retries": [
+          "CLIENT ERROR: <urlopen error [Errno 54] Connection reset by peer>"
+        ]
+      },
+      {
+        "label": "network-down",
+        "method": "POST",
+        "path": "/sandbox/attempts/att_gz9zpq/network-down",
+        "x_sim_time": "2027-01-20T05:00:05Z",
+        "headers": {
+          "X-Sim-Time": "2027-01-20T05:00:05Z",
+          "Content-Type": "application/json",
+          "X-Client-Version": "4.2.0",
+          "User-Agent": "curl/8.7.1",
+          "Accept": "*/*"
+        },
+        "request_body": null,
+        "status": 200,
+        "response": {
+          "attempt_id": "att_gz9zpq",
+          "network": "down",
+          "state": "ACTIVE",
+          "last_heartbeat_at": "2027-01-20T05:00:00Z"
+        },
+        "expected": {},
+        "check": "INFO",
+        "problems": [],
+        "transport_retries": []
+      },
+      {
+        "label": "rejoin 10:35:10 IST",
+        "method": "POST",
+        "path": "/v2/attempts/att_gz9zpq/rejoin",
+        "x_sim_time": "2027-01-20T05:05:10Z",
+        "headers": {
+          "X-Sim-Time": "2027-01-20T05:05:10Z",
+          "Content-Type": "application/json",
+          "X-Client-Version": "4.2.0",
+          "User-Agent": "curl/8.7.1",
+          "Accept": "*/*",
+          "Authorization": "Bearer <REDACTED:session7>",
+          "X-Device-Id": "laptop-A"
+        },
+        "request_body": {
+          "rejoin_token": "<REDACTED:rejoin8>",
+          "device": {
+            "os": "windows",
+            "fingerprint": "a3f9c1e7"
+          }
+        },
+        "status": 409,
+        "response": {
+          "error": {
+            "code": "ATTEMPT_CLOSED",
+            "message": "Attempt is closed",
+            "details": {
+              "state": "AUTO_SUBMITTED"
+            }
+          }
+        },
+        "expected": {
+          "status": 200,
+          "fields": {
+            "state": "ACTIVE",
+            "rejoin_count": 1,
+            "rejoins_remaining": 2,
+            "ends_at": "2027-01-20T05:30:00Z"
+          }
+        },
+        "check": "FAIL",
+        "problems": [
+          "status 409 != 200",
+          "state='<missing>' expected 'ACTIVE'",
+          "rejoin_count='<missing>' expected 1",
+          "rejoins_remaining='<missing>' expected 2",
+          "ends_at='<missing>' expected '2027-01-20T05:30:00Z'"
+        ],
+        "transport_retries": []
+      },
+      {
+        "label": "reset",
+        "method": "POST",
+        "path": "/sandbox/reset",
+        "x_sim_time": "2027-01-20T04:00:00Z",
+        "headers": {
+          "X-Sim-Time": "2027-01-20T04:00:00Z",
+          "Content-Type": "application/json",
+          "X-Client-Version": "4.2.0",
+          "User-Agent": "curl/8.7.1",
+          "Accept": "*/*"
+        },
+        "request_body": null,
+        "status": 200,
+        "response": {
+          "reset": true,
+          "sim_time": "2027-01-20T04:00:00Z"
+        },
+        "expected": {},
+        "check": "INFO",
+        "problems": [],
+        "transport_retries": []
+      },
+      {
+        "label": "session C-1",
+        "method": "POST",
+        "path": "/sandbox/session",
+        "x_sim_time": "2027-01-20T04:00:00Z",
+        "headers": {
+          "X-Sim-Time": "2027-01-20T04:00:00Z",
+          "Content-Type": "application/json",
+          "X-Client-Version": "4.2.0",
+          "User-Agent": "curl/8.7.1",
+          "Accept": "*/*"
+        },
+        "request_body": {
+          "candidate_id": "C-1"
+        },
+        "status": 201,
+        "response": {
+          "session_token": "<REDACTED:session9>",
+          "candidate_id": "C-1",
+          "expires_at": "2027-01-20T06:00:00Z"
+        },
+        "expected": {},
+        "check": "INFO",
+        "problems": [],
+        "transport_retries": []
+      },
+      {
+        "label": "join",
+        "method": "POST",
+        "path": "/v2/exams/MOCK-101/attempts",
+        "x_sim_time": "2027-01-20T04:25:00Z",
+        "headers": {
+          "X-Sim-Time": "2027-01-20T04:25:00Z",
+          "Content-Type": "application/json",
+          "X-Client-Version": "4.2.0",
+          "User-Agent": "curl/8.7.1",
+          "Accept": "*/*",
+          "Authorization": "Bearer <REDACTED:session9>",
+          "X-Device-Id": "laptop-A",
+          "Idempotency-Key": "b60274fb-ded9-4eab-b542-76e2e16e9005"
+        },
+        "request_body": {
+          "candidate_id": "C-1",
+          "device": {
+            "os": "windows",
+            "fingerprint": "a3f9c1e7"
+          },
+          "consent": {
+            "recording": true
+          }
+        },
+        "status": 201,
+        "response": {
+          "attempt_id": "att_f4rnsg",
+          "state": "ACTIVE",
+          "clock_started_at": "2027-01-20T04:30:00Z",
+          "ends_at": "2027-01-20T05:30:00Z",
+          "rejoin_token": "<REDACTED:rejoin10>",
+          "rejoin_count": 0,
+          "rejoins_remaining": 3
+        },
+        "expected": {
+          "status": 201
+        },
+        "check": "PASS",
+        "problems": [],
+        "transport_retries": []
+      },
+      {
+        "label": "network-down",
+        "method": "POST",
+        "path": "/sandbox/attempts/att_f4rnsg/network-down",
+        "x_sim_time": "2027-01-20T05:00:05Z",
+        "headers": {
+          "X-Sim-Time": "2027-01-20T05:00:05Z",
+          "Content-Type": "application/json",
+          "X-Client-Version": "4.2.0",
+          "User-Agent": "curl/8.7.1",
+          "Accept": "*/*"
+        },
+        "request_body": null,
+        "status": 200,
+        "response": {
+          "attempt_id": "att_f4rnsg",
+          "network": "down",
+          "state": "ACTIVE",
+          "last_heartbeat_at": "2027-01-20T05:00:00Z"
+        },
+        "expected": {},
+        "check": "INFO",
+        "problems": [],
+        "transport_retries": []
+      },
+      {
+        "label": "state just before mark",
+        "method": "GET",
+        "path": "/sandbox/attempts/att_f4rnsg",
+        "x_sim_time": "2027-01-20T05:00:29Z",
+        "headers": {
+          "X-Sim-Time": "2027-01-20T05:00:29Z",
+          "Content-Type": "application/json",
+          "X-Client-Version": "4.2.0",
+          "User-Agent": "curl/8.7.1",
+          "Accept": "*/*"
+        },
+        "request_body": null,
+        "status": 200,
+        "response": {
+          "attempt_id": "att_f4rnsg",
+          "candidate_id": "C-1",
+          "state": "ACTIVE",
+          "ends_at": "2027-01-20T05:30:00Z",
+          "rejoin_count": 0,
+          "rejoins_remaining": 3
+        },
+        "expected": {
+          "fields": {
+            "state": "ACTIVE"
+          }
+        },
+        "check": "PASS",
+        "problems": [],
+        "transport_retries": []
+      },
+      {
+        "label": "state at mark",
+        "method": "GET",
+        "path": "/sandbox/attempts/att_f4rnsg",
+        "x_sim_time": "2027-01-20T05:00:30Z",
+        "headers": {
+          "X-Sim-Time": "2027-01-20T05:00:30Z",
+          "Content-Type": "application/json",
+          "X-Client-Version": "4.2.0",
+          "User-Agent": "curl/8.7.1",
+          "Accept": "*/*"
+        },
+        "request_body": null,
+        "status": 200,
+        "response": {
+          "attempt_id": "att_f4rnsg",
+          "candidate_id": "C-1",
+          "state": "DISCONNECTED",
+          "ends_at": "2027-01-20T05:30:00Z",
+          "rejoin_count": 0,
+          "rejoins_remaining": 3
+        },
+        "expected": {
+          "fields": {
+            "state": "DISCONNECTED"
+          }
+        },
+        "check": "PASS",
+        "problems": [],
+        "transport_retries": []
+      },
+      {
+        "label": "rejoin 10:35:30 IST",
+        "method": "POST",
+        "path": "/v2/attempts/att_f4rnsg/rejoin",
+        "x_sim_time": "2027-01-20T05:05:30Z",
+        "headers": {
+          "X-Sim-Time": "2027-01-20T05:05:30Z",
+          "Content-Type": "application/json",
+          "X-Client-Version": "4.2.0",
+          "User-Agent": "curl/8.7.1",
+          "Accept": "*/*",
+          "Authorization": "Bearer <REDACTED:session9>",
+          "X-Device-Id": "laptop-A"
+        },
+        "request_body": {
+          "rejoin_token": "<REDACTED:rejoin10>",
+          "device": {
+            "os": "windows",
+            "fingerprint": "a3f9c1e7"
+          }
+        },
+        "status": 409,
+        "response": {
+          "error": {
+            "code": "ATTEMPT_CLOSED",
+            "message": "Attempt is closed",
+            "details": {
+              "state": "AUTO_SUBMITTED"
+            }
+          }
+        },
+        "expected": {
+          "status": 200,
+          "fields": {
+            "state": "ACTIVE",
+            "rejoin_count": 1,
+            "rejoins_remaining": 2,
+            "ends_at": "2027-01-20T05:30:00Z"
+          }
+        },
+        "check": "FAIL",
+        "problems": [
+          "status 409 != 200",
+          "state='<missing>' expected 'ACTIVE'",
+          "rejoin_count='<missing>' expected 1",
+          "rejoins_remaining='<missing>' expected 2",
+          "ends_at='<missing>' expected '2027-01-20T05:30:00Z'"
+        ],
+        "transport_retries": []
+      },
+      {
+        "label": "reset",
+        "method": "POST",
+        "path": "/sandbox/reset",
+        "x_sim_time": "2027-01-20T04:00:00Z",
+        "headers": {
+          "X-Sim-Time": "2027-01-20T04:00:00Z",
+          "Content-Type": "application/json",
+          "X-Client-Version": "4.2.0",
+          "User-Agent": "curl/8.7.1",
+          "Accept": "*/*"
+        },
+        "request_body": null,
+        "status": 200,
+        "response": {
+          "reset": true,
+          "sim_time": "2027-01-20T04:00:00Z"
+        },
+        "expected": {},
+        "check": "INFO",
+        "problems": [],
+        "transport_retries": []
+      },
+      {
+        "label": "session C-1",
+        "method": "POST",
+        "path": "/sandbox/session",
+        "x_sim_time": "2027-01-20T04:00:00Z",
+        "headers": {
+          "X-Sim-Time": "2027-01-20T04:00:00Z",
+          "Content-Type": "application/json",
+          "X-Client-Version": "4.2.0",
+          "User-Agent": "curl/8.7.1",
+          "Accept": "*/*"
+        },
+        "request_body": {
+          "candidate_id": "C-1"
+        },
+        "status": 201,
+        "response": {
+          "session_token": "<REDACTED:session11>",
+          "candidate_id": "C-1",
+          "expires_at": "2027-01-20T06:00:00Z"
+        },
+        "expected": {},
+        "check": "INFO",
+        "problems": [],
+        "transport_retries": [
+          "CLIENT ERROR: <urlopen error [Errno 54] Connection reset by peer>"
+        ]
+      },
+      {
+        "label": "join",
+        "method": "POST",
+        "path": "/v2/exams/MOCK-101/attempts",
+        "x_sim_time": "2027-01-20T04:25:00Z",
+        "headers": {
+          "X-Sim-Time": "2027-01-20T04:25:00Z",
+          "Content-Type": "application/json",
+          "X-Client-Version": "4.2.0",
+          "User-Agent": "curl/8.7.1",
+          "Accept": "*/*",
+          "Authorization": "Bearer <REDACTED:session11>",
+          "X-Device-Id": "laptop-A",
+          "Idempotency-Key": "ba700c7d-6c96-4680-8f71-dbfbda00c462"
+        },
+        "request_body": {
+          "candidate_id": "C-1",
+          "device": {
+            "os": "windows",
+            "fingerprint": "a3f9c1e7"
+          },
+          "consent": {
+            "recording": true
+          }
+        },
+        "status": 201,
+        "response": {
+          "attempt_id": "att_4mi8tf",
+          "state": "ACTIVE",
+          "clock_started_at": "2027-01-20T04:30:00Z",
+          "ends_at": "2027-01-20T05:30:00Z",
+          "rejoin_token": "<REDACTED:rejoin12>",
+          "rejoin_count": 0,
+          "rejoins_remaining": 3
+        },
+        "expected": {
+          "status": 201
+        },
+        "check": "PASS",
+        "problems": [],
+        "transport_retries": [
+          "CLIENT ERROR: <urlopen error [Errno 54] Connection reset by peer>",
+          "CLIENT ERROR: <urlopen error [Errno 54] Connection reset by peer>"
+        ]
+      },
+      {
+        "label": "network-down",
+        "method": "POST",
+        "path": "/sandbox/attempts/att_4mi8tf/network-down",
+        "x_sim_time": "2027-01-20T05:00:05Z",
+        "headers": {
+          "X-Sim-Time": "2027-01-20T05:00:05Z",
+          "Content-Type": "application/json",
+          "X-Client-Version": "4.2.0",
+          "User-Agent": "curl/8.7.1",
+          "Accept": "*/*"
+        },
+        "request_body": null,
+        "status": 200,
+        "response": {
+          "attempt_id": "att_4mi8tf",
+          "network": "down",
+          "state": "ACTIVE",
+          "last_heartbeat_at": "2027-01-20T05:00:00Z"
+        },
+        "expected": {},
+        "check": "INFO",
+        "problems": [],
+        "transport_retries": []
+      },
+      {
+        "label": "rejoin 10:35:31 IST",
+        "method": "POST",
+        "path": "/v2/attempts/att_4mi8tf/rejoin",
+        "x_sim_time": "2027-01-20T05:05:31Z",
+        "headers": {
+          "X-Sim-Time": "2027-01-20T05:05:31Z",
+          "Content-Type": "application/json",
+          "X-Client-Version": "4.2.0",
+          "User-Agent": "curl/8.7.1",
+          "Accept": "*/*",
+          "Authorization": "Bearer <REDACTED:session11>",
+          "X-Device-Id": "laptop-A"
+        },
+        "request_body": {
+          "rejoin_token": "<REDACTED:rejoin12>",
+          "device": {
+            "os": "windows",
+            "fingerprint": "a3f9c1e7"
+          }
+        },
+        "status": 409,
+        "response": {
+          "error": {
+            "code": "ATTEMPT_CLOSED",
+            "message": "Attempt is closed",
+            "details": {
+              "state": "AUTO_SUBMITTED"
+            }
+          }
+        },
+        "expected": {
+          "status": 409,
+          "fields": {
+            "error.code": "ATTEMPT_CLOSED",
+            "error.details.state": "AUTO_SUBMITTED"
+          }
+        },
+        "check": "PASS",
+        "problems": [],
+        "transport_retries": []
+      },
+      {
+        "label": "proctor view",
+        "method": "GET",
+        "path": "/sandbox/attempts/att_4mi8tf",
+        "x_sim_time": "2027-01-20T05:05:33Z",
+        "headers": {
+          "X-Sim-Time": "2027-01-20T05:05:33Z",
+          "Content-Type": "application/json",
+          "X-Client-Version": "4.2.0",
+          "User-Agent": "curl/8.7.1",
+          "Accept": "*/*"
+        },
+        "request_body": null,
+        "status": 200,
+        "response": {
+          "attempt_id": "att_4mi8tf",
+          "candidate_id": "C-1",
+          "state": "AUTO_SUBMITTED",
+          "ends_at": "2027-01-20T05:30:00Z",
+          "rejoin_count": 0,
+          "rejoins_remaining": 3
+        },
+        "expected": {
+          "fields": {
+            "state": "AUTO_SUBMITTED"
+          }
+        },
+        "check": "PASS",
+        "problems": [],
+        "transport_retries": []
+      }
+    ],
+    "notes": [
+      "run A: rejoin at 10:35:10 IST",
+      "run B: rejoin at 10:35:30 IST",
+      "run C: rejoin at 10:35:31 IST"
+    ]
+  },
+  {
+    "case": "TC-07",
+    "title": "Client 4.1.3: 45 s threshold / 120 s window (corrected)",
+    "steps": [
+      {
+        "label": "reset",
+        "method": "POST",
+        "path": "/sandbox/reset",
+        "x_sim_time": "2027-01-20T04:00:00Z",
+        "headers": {
+          "X-Sim-Time": "2027-01-20T04:00:00Z",
+          "Content-Type": "application/json",
+          "X-Client-Version": "4.2.0",
+          "User-Agent": "curl/8.7.1",
+          "Accept": "*/*"
+        },
+        "request_body": null,
+        "status": 200,
+        "response": {
+          "reset": true,
+          "sim_time": "2027-01-20T04:00:00Z"
+        },
+        "expected": {},
+        "check": "INFO",
+        "problems": [],
+        "transport_retries": []
+      },
+      {
+        "label": "session C-1",
+        "method": "POST",
+        "path": "/sandbox/session",
+        "x_sim_time": "2027-01-20T04:00:00Z",
+        "headers": {
+          "X-Sim-Time": "2027-01-20T04:00:00Z",
+          "Content-Type": "application/json",
+          "X-Client-Version": "4.2.0",
+          "User-Agent": "curl/8.7.1",
+          "Accept": "*/*"
+        },
+        "request_body": {
+          "candidate_id": "C-1"
+        },
+        "status": 201,
+        "response": {
+          "session_token": "<REDACTED:session13>",
+          "candidate_id": "C-1",
+          "expires_at": "2027-01-20T06:00:00Z"
+        },
+        "expected": {},
+        "check": "INFO",
+        "problems": [],
+        "transport_retries": []
+      },
+      {
+        "label": "join",
+        "method": "POST",
+        "path": "/v2/exams/MOCK-101/attempts",
+        "x_sim_time": "2027-01-20T04:25:00Z",
+        "headers": {
+          "X-Sim-Time": "2027-01-20T04:25:00Z",
+          "Content-Type": "application/json",
+          "X-Client-Version": "4.1.3",
+          "User-Agent": "curl/8.7.1",
+          "Accept": "*/*",
+          "Authorization": "Bearer <REDACTED:session13>",
+          "X-Device-Id": "laptop-A",
+          "Idempotency-Key": "911394c7-4d8b-481e-8518-d83729a6aa6d"
+        },
+        "request_body": {
+          "candidate_id": "C-1",
+          "device": {
+            "os": "windows",
+            "fingerprint": "a3f9c1e7"
+          },
+          "consent": {
+            "recording": true
+          }
+        },
+        "status": 201,
+        "response": {
+          "attempt_id": "att_dwss8x",
+          "state": "ACTIVE",
+          "clock_started_at": "2027-01-20T04:30:00Z",
+          "ends_at": "2027-01-20T05:30:00Z",
+          "rejoin_token": "<REDACTED:rejoin14>",
+          "rejoin_count": 0,
+          "rejoins_remaining": 3
+        },
+        "expected": {
+          "status": 201
+        },
+        "check": "PASS",
+        "problems": [],
+        "transport_retries": []
+      },
+      {
+        "label": "network-down",
+        "method": "POST",
+        "path": "/sandbox/attempts/att_dwss8x/network-down",
+        "x_sim_time": "2027-01-20T05:10:05Z",
+        "headers": {
+          "X-Sim-Time": "2027-01-20T05:10:05Z",
+          "Content-Type": "application/json",
+          "X-Client-Version": "4.2.0",
+          "User-Agent": "curl/8.7.1",
+          "Accept": "*/*"
+        },
+        "request_body": null,
+        "status": 200,
+        "response": {
+          "attempt_id": "att_dwss8x",
+          "network": "down",
+          "state": "ACTIVE",
+          "last_heartbeat_at": "2027-01-20T05:10:00Z"
+        },
+        "expected": {},
+        "check": "INFO",
+        "problems": [],
+        "transport_retries": []
+      },
+      {
+        "label": "rejoin 10:42:45 IST",
+        "method": "POST",
+        "path": "/v2/attempts/att_dwss8x/rejoin",
+        "x_sim_time": "2027-01-20T05:12:45Z",
+        "headers": {
+          "X-Sim-Time": "2027-01-20T05:12:45Z",
+          "Content-Type": "application/json",
+          "X-Client-Version": "4.1.3",
+          "User-Agent": "curl/8.7.1",
+          "Accept": "*/*",
+          "Authorization": "Bearer <REDACTED:session13>",
+          "X-Device-Id": "laptop-A"
+        },
+        "request_body": {
+          "rejoin_token": "<REDACTED:rejoin14>",
+          "device": {
+            "os": "windows",
+            "fingerprint": "a3f9c1e7"
+          }
+        },
+        "status": 409,
+        "response": {
+          "error": {
+            "code": "ATTEMPT_CLOSED",
+            "message": "Attempt is closed",
+            "details": {
+              "state": "AUTO_SUBMITTED"
+            }
+          }
+        },
+        "expected": {
+          "status": 200,
+          "fields": {
+            "state": "ACTIVE",
+            "rejoin_count": 1
+          }
+        },
+        "check": "FAIL",
+        "problems": [
+          "status 409 != 200",
+          "state='<missing>' expected 'ACTIVE'",
+          "rejoin_count='<missing>' expected 1"
+        ],
+        "transport_retries": []
+      },
+      {
+        "label": "reset",
+        "method": "POST",
+        "path": "/sandbox/reset",
+        "x_sim_time": "2027-01-20T04:00:00Z",
+        "headers": {
+          "X-Sim-Time": "2027-01-20T04:00:00Z",
+          "Content-Type": "application/json",
+          "X-Client-Version": "4.2.0",
+          "User-Agent": "curl/8.7.1",
+          "Accept": "*/*"
+        },
+        "request_body": null,
+        "status": 200,
+        "response": {
+          "reset": true,
+          "sim_time": "2027-01-20T04:00:00Z"
+        },
+        "expected": {},
+        "check": "INFO",
+        "problems": [],
+        "transport_retries": []
+      },
+      {
+        "label": "session C-1",
+        "method": "POST",
+        "path": "/sandbox/session",
+        "x_sim_time": "2027-01-20T04:00:00Z",
+        "headers": {
+          "X-Sim-Time": "2027-01-20T04:00:00Z",
+          "Content-Type": "application/json",
+          "X-Client-Version": "4.2.0",
+          "User-Agent": "curl/8.7.1",
+          "Accept": "*/*"
+        },
+        "request_body": {
+          "candidate_id": "C-1"
+        },
+        "status": 201,
+        "response": {
+          "session_token": "<REDACTED:session15>",
+          "candidate_id": "C-1",
+          "expires_at": "2027-01-20T06:00:00Z"
+        },
+        "expected": {},
+        "check": "INFO",
+        "problems": [],
+        "transport_retries": [
+          "CLIENT ERROR: <urlopen error [Errno 54] Connection reset by peer>"
+        ]
+      },
+      {
+        "label": "join",
+        "method": "POST",
+        "path": "/v2/exams/MOCK-101/attempts",
+        "x_sim_time": "2027-01-20T04:25:00Z",
+        "headers": {
+          "X-Sim-Time": "2027-01-20T04:25:00Z",
+          "Content-Type": "application/json",
+          "X-Client-Version": "4.1.3",
+          "User-Agent": "curl/8.7.1",
+          "Accept": "*/*",
+          "Authorization": "Bearer <REDACTED:session15>",
+          "X-Device-Id": "laptop-A",
+          "Idempotency-Key": "4a03d004-a6da-4ad7-aae4-58cf6a5e0098"
+        },
+        "request_body": {
+          "candidate_id": "C-1",
+          "device": {
+            "os": "windows",
+            "fingerprint": "a3f9c1e7"
+          },
+          "consent": {
+            "recording": true
+          }
+        },
+        "status": 201,
+        "response": {
+          "attempt_id": "att_qjhr42",
+          "state": "ACTIVE",
+          "clock_started_at": "2027-01-20T04:30:00Z",
+          "ends_at": "2027-01-20T05:30:00Z",
+          "rejoin_token": "<REDACTED:rejoin16>",
+          "rejoin_count": 0,
+          "rejoins_remaining": 3
+        },
+        "expected": {
+          "status": 201
+        },
+        "check": "PASS",
+        "problems": [],
+        "transport_retries": [
+          "CLIENT ERROR: <urlopen error [Errno 54] Connection reset by peer>"
+        ]
+      },
+      {
+        "label": "network-down",
+        "method": "POST",
+        "path": "/sandbox/attempts/att_qjhr42/network-down",
+        "x_sim_time": "2027-01-20T05:10:05Z",
+        "headers": {
+          "X-Sim-Time": "2027-01-20T05:10:05Z",
+          "Content-Type": "application/json",
+          "X-Client-Version": "4.2.0",
+          "User-Agent": "curl/8.7.1",
+          "Accept": "*/*"
+        },
+        "request_body": null,
+        "status": 200,
+        "response": {
+          "attempt_id": "att_qjhr42",
+          "network": "down",
+          "state": "ACTIVE",
+          "last_heartbeat_at": "2027-01-20T05:10:00Z"
+        },
+        "expected": {},
+        "check": "INFO",
+        "problems": [],
+        "transport_retries": []
+      },
+      {
+        "label": "rejoin 10:42:46 IST",
+        "method": "POST",
+        "path": "/v2/attempts/att_qjhr42/rejoin",
+        "x_sim_time": "2027-01-20T05:12:46Z",
+        "headers": {
+          "X-Sim-Time": "2027-01-20T05:12:46Z",
+          "Content-Type": "application/json",
+          "X-Client-Version": "4.1.3",
+          "User-Agent": "curl/8.7.1",
+          "Accept": "*/*",
+          "Authorization": "Bearer <REDACTED:session15>",
+          "X-Device-Id": "laptop-A"
+        },
+        "request_body": {
+          "rejoin_token": "<REDACTED:rejoin16>",
+          "device": {
+            "os": "windows",
+            "fingerprint": "a3f9c1e7"
+          }
+        },
+        "status": 409,
+        "response": {
+          "error": {
+            "code": "ATTEMPT_CLOSED",
+            "message": "Attempt is closed",
+            "details": {
+              "state": "AUTO_SUBMITTED"
+            }
+          }
+        },
+        "expected": {
+          "status": 409,
+          "fields": {
+            "error.code": "ATTEMPT_CLOSED",
+            "error.details.state": "AUTO_SUBMITTED"
+          }
+        },
+        "check": "PASS",
+        "problems": [],
+        "transport_retries": []
+      },
+      {
+        "label": "reset",
+        "method": "POST",
+        "path": "/sandbox/reset",
+        "x_sim_time": "2027-01-20T04:00:00Z",
+        "headers": {
+          "X-Sim-Time": "2027-01-20T04:00:00Z",
+          "Content-Type": "application/json",
+          "X-Client-Version": "4.2.0",
+          "User-Agent": "curl/8.7.1",
+          "Accept": "*/*"
+        },
+        "request_body": null,
+        "status": 200,
+        "response": {
+          "reset": true,
+          "sim_time": "2027-01-20T04:00:00Z"
+        },
+        "expected": {},
+        "check": "INFO",
+        "problems": [],
+        "transport_retries": [
+          "CLIENT ERROR: <urlopen error [Errno 54] Connection reset by peer>"
+        ]
+      },
+      {
+        "label": "session C-1",
+        "method": "POST",
+        "path": "/sandbox/session",
+        "x_sim_time": "2027-01-20T04:00:00Z",
+        "headers": {
+          "X-Sim-Time": "2027-01-20T04:00:00Z",
+          "Content-Type": "application/json",
+          "X-Client-Version": "4.2.0",
+          "User-Agent": "curl/8.7.1",
+          "Accept": "*/*"
+        },
+        "request_body": {
+          "candidate_id": "C-1"
+        },
+        "status": 201,
+        "response": {
+          "session_token": "<REDACTED:session17>",
+          "candidate_id": "C-1",
+          "expires_at": "2027-01-20T06:00:00Z"
+        },
+        "expected": {},
+        "check": "INFO",
+        "problems": [],
+        "transport_retries": []
+      },
+      {
+        "label": "join",
+        "method": "POST",
+        "path": "/v2/exams/MOCK-101/attempts",
+        "x_sim_time": "2027-01-20T04:25:00Z",
+        "headers": {
+          "X-Sim-Time": "2027-01-20T04:25:00Z",
+          "Content-Type": "application/json",
+          "X-Client-Version": "4.1.3",
+          "User-Agent": "curl/8.7.1",
+          "Accept": "*/*",
+          "Authorization": "Bearer <REDACTED:session17>",
+          "X-Device-Id": "laptop-A",
+          "Idempotency-Key": "f6e8c04d-6cab-4602-ae51-5a73a9b8d9eb"
+        },
+        "request_body": {
+          "candidate_id": "C-1",
+          "device": {
+            "os": "windows",
+            "fingerprint": "a3f9c1e7"
+          },
+          "consent": {
+            "recording": true
+          }
+        },
+        "status": 201,
+        "response": {
+          "attempt_id": "att_ryyqng",
+          "state": "ACTIVE",
+          "clock_started_at": "2027-01-20T04:30:00Z",
+          "ends_at": "2027-01-20T05:30:00Z",
+          "rejoin_token": "<REDACTED:rejoin18>",
+          "rejoin_count": 0,
+          "rejoins_remaining": 3
+        },
+        "expected": {
+          "status": 201
+        },
+        "check": "PASS",
+        "problems": [],
+        "transport_retries": []
+      },
+      {
+        "label": "network-down",
+        "method": "POST",
+        "path": "/sandbox/attempts/att_ryyqng/network-down",
+        "x_sim_time": "2027-01-20T05:10:05Z",
+        "headers": {
+          "X-Sim-Time": "2027-01-20T05:10:05Z",
+          "Content-Type": "application/json",
+          "X-Client-Version": "4.2.0",
+          "User-Agent": "curl/8.7.1",
+          "Accept": "*/*"
+        },
+        "request_body": null,
+        "status": 200,
+        "response": {
+          "attempt_id": "att_ryyqng",
+          "network": "down",
+          "state": "ACTIVE",
+          "last_heartbeat_at": "2027-01-20T05:10:00Z"
+        },
+        "expected": {},
+        "check": "INFO",
+        "problems": [],
+        "transport_retries": [
+          "CLIENT ERROR: <urlopen error [Errno 54] Connection reset by peer>"
+        ]
+      },
+      {
+        "label": "rejoin 10:44:00 IST",
+        "method": "POST",
+        "path": "/v2/attempts/att_ryyqng/rejoin",
+        "x_sim_time": "2027-01-20T05:14:00Z",
+        "headers": {
+          "X-Sim-Time": "2027-01-20T05:14:00Z",
+          "Content-Type": "application/json",
+          "X-Client-Version": "4.1.3",
+          "User-Agent": "curl/8.7.1",
+          "Accept": "*/*",
+          "Authorization": "Bearer <REDACTED:session17>",
+          "X-Device-Id": "laptop-A"
+        },
+        "request_body": {
+          "rejoin_token": "<REDACTED:rejoin18>",
+          "device": {
+            "os": "windows",
+            "fingerprint": "a3f9c1e7"
+          }
+        },
+        "status": 409,
+        "response": {
+          "error": {
+            "code": "ATTEMPT_CLOSED",
+            "message": "Attempt is closed",
+            "details": {
+              "state": "AUTO_SUBMITTED"
+            }
+          }
+        },
+        "expected": {
+          "status": 409,
+          "fields": {
+            "error.code": "ATTEMPT_CLOSED",
+            "error.details.state": "AUTO_SUBMITTED"
+          }
+        },
+        "check": "PASS",
+        "problems": [],
+        "transport_retries": []
+      }
+    ],
+    "notes": []
+  },
+  {
+    "case": "TC-09",
+    "title": "Original token after rotation (corrected)",
+    "steps": [
+      {
+        "label": "reset",
+        "method": "POST",
+        "path": "/sandbox/reset",
+        "x_sim_time": "2027-01-20T04:00:00Z",
+        "headers": {
+          "X-Sim-Time": "2027-01-20T04:00:00Z",
+          "Content-Type": "application/json",
+          "X-Client-Version": "4.2.0",
+          "User-Agent": "curl/8.7.1",
+          "Accept": "*/*"
+        },
+        "request_body": null,
+        "status": 200,
+        "response": {
+          "reset": true,
+          "sim_time": "2027-01-20T04:00:00Z"
+        },
+        "expected": {},
+        "check": "INFO",
+        "problems": [],
+        "transport_retries": []
+      },
+      {
+        "label": "session C-1",
+        "method": "POST",
+        "path": "/sandbox/session",
+        "x_sim_time": "2027-01-20T04:00:00Z",
+        "headers": {
+          "X-Sim-Time": "2027-01-20T04:00:00Z",
+          "Content-Type": "application/json",
+          "X-Client-Version": "4.2.0",
+          "User-Agent": "curl/8.7.1",
+          "Accept": "*/*"
+        },
+        "request_body": {
+          "candidate_id": "C-1"
+        },
+        "status": 201,
+        "response": {
+          "session_token": "<REDACTED:session19>",
+          "candidate_id": "C-1",
+          "expires_at": "2027-01-20T06:00:00Z"
+        },
+        "expected": {},
+        "check": "INFO",
+        "problems": [],
+        "transport_retries": []
+      },
+      {
+        "label": "join",
+        "method": "POST",
+        "path": "/v2/exams/MOCK-101/attempts",
+        "x_sim_time": "2027-01-20T04:25:00Z",
+        "headers": {
+          "X-Sim-Time": "2027-01-20T04:25:00Z",
+          "Content-Type": "application/json",
+          "X-Client-Version": "4.2.0",
+          "User-Agent": "curl/8.7.1",
+          "Accept": "*/*",
+          "Authorization": "Bearer <REDACTED:session19>",
+          "X-Device-Id": "laptop-A",
+          "Idempotency-Key": "99620783-0a95-4d29-8d5d-ac2068a1c795"
+        },
+        "request_body": {
+          "candidate_id": "C-1",
+          "device": {
+            "os": "windows",
+            "fingerprint": "a3f9c1e7"
+          },
+          "consent": {
+            "recording": true
+          }
+        },
+        "status": 201,
+        "response": {
+          "attempt_id": "att_a6cwsg",
+          "state": "ACTIVE",
+          "clock_started_at": "2027-01-20T04:30:00Z",
+          "ends_at": "2027-01-20T05:30:00Z",
+          "rejoin_token": "<REDACTED:rejoin20>",
+          "rejoin_count": 0,
+          "rejoins_remaining": 3
+        },
+        "expected": {
+          "status": 201
+        },
+        "check": "PASS",
+        "problems": [],
+        "transport_retries": []
+      },
+      {
+        "label": "network-down",
+        "method": "POST",
+        "path": "/sandbox/attempts/att_a6cwsg/network-down",
+        "x_sim_time": "2027-01-20T04:50:05Z",
+        "headers": {
+          "X-Sim-Time": "2027-01-20T04:50:05Z",
+          "Content-Type": "application/json",
+          "X-Client-Version": "4.2.0",
+          "User-Agent": "curl/8.7.1",
+          "Accept": "*/*"
+        },
+        "request_body": null,
+        "status": 200,
+        "response": {
+          "attempt_id": "att_a6cwsg",
+          "network": "down",
+          "state": "ACTIVE",
+          "last_heartbeat_at": "2027-01-20T04:50:00Z"
+        },
+        "expected": {},
+        "check": "INFO",
+        "problems": [],
+        "transport_retries": []
+      },
+      {
+        "label": "rejoin #1",
+        "method": "POST",
+        "path": "/v2/attempts/att_a6cwsg/rejoin",
+        "x_sim_time": "2027-01-20T04:52:00Z",
+        "headers": {
+          "X-Sim-Time": "2027-01-20T04:52:00Z",
+          "Content-Type": "application/json",
+          "X-Client-Version": "4.2.0",
+          "User-Agent": "curl/8.7.1",
+          "Accept": "*/*",
+          "Authorization": "Bearer <REDACTED:session19>",
+          "X-Device-Id": "laptop-A"
+        },
+        "request_body": {
+          "rejoin_token": "<REDACTED:rejoin20>",
+          "device": {
+            "os": "windows",
+            "fingerprint": "a3f9c1e7"
+          }
+        },
+        "status": 200,
+        "response": {
+          "attempt_id": "att_a6cwsg",
+          "state": "ACTIVE",
+          "ends_at": "2027-01-20T05:30:00Z",
+          "rejoin_token": "<REDACTED:rejoin21>",
+          "rejoin_count": 1,
+          "rejoins_remaining": 2
+        },
+        "expected": {
+          "status": 200,
+          "fields": {
+            "state": "ACTIVE",
+            "rejoin_count": 1,
+            "rejoins_remaining": 2,
+            "ends_at": "2027-01-20T05:30:00Z",
+            "rejoin_token": "a new value (different from previous)"
+          }
+        },
+        "check": "PASS",
+        "problems": [],
+        "transport_retries": []
+      },
+      {
+        "label": "network-down",
+        "method": "POST",
+        "path": "/sandbox/attempts/att_a6cwsg/network-down",
+        "x_sim_time": "2027-01-20T04:54:05Z",
+        "headers": {
+          "X-Sim-Time": "2027-01-20T04:54:05Z",
+          "Content-Type": "application/json",
+          "X-Client-Version": "4.2.0",
+          "User-Agent": "curl/8.7.1",
+          "Accept": "*/*"
+        },
+        "request_body": null,
+        "status": 200,
+        "response": {
+          "attempt_id": "att_a6cwsg",
+          "network": "down",
+          "state": "ACTIVE",
+          "last_heartbeat_at": "2027-01-20T04:54:00Z"
+        },
+        "expected": {},
+        "check": "INFO",
+        "problems": [],
+        "transport_retries": [
+          "CLIENT ERROR: <urlopen error [Errno 54] Connection reset by peer>",
+          "CLIENT ERROR: <urlopen error [Errno 54] Connection reset by peer>",
+          "CLIENT ERROR: <urlopen error [Errno 54] Connection reset by peer>"
+        ]
+      },
+      {
+        "label": "rejoin with ORIGINAL token",
+        "method": "POST",
+        "path": "/v2/attempts/att_a6cwsg/rejoin",
+        "x_sim_time": "2027-01-20T04:55:00Z",
+        "headers": {
+          "X-Sim-Time": "2027-01-20T04:55:00Z",
+          "Content-Type": "application/json",
+          "X-Client-Version": "4.2.0",
+          "User-Agent": "curl/8.7.1",
+          "Accept": "*/*",
+          "Authorization": "Bearer <REDACTED:session19>",
+          "X-Device-Id": "laptop-A"
+        },
+        "request_body": {
+          "rejoin_token": "<REDACTED:rejoin20>",
+          "device": {
+            "os": "windows",
+            "fingerprint": "a3f9c1e7"
+          }
+        },
+        "status": 401,
+        "response": {
+          "error": {
+            "code": "REJOIN_TOKEN_INVALID",
+            "message": "Rejoin token is not valid"
+          }
+        },
+        "expected": {
+          "status": 401,
+          "fields": {
+            "error.code": "REJOIN_TOKEN_INVALID"
+          }
+        },
+        "check": "PASS",
+        "problems": [],
+        "transport_retries": []
+      },
+      {
+        "label": "proctor view",
+        "method": "GET",
+        "path": "/sandbox/attempts/att_a6cwsg",
+        "x_sim_time": "2027-01-20T04:55:01Z",
+        "headers": {
+          "X-Sim-Time": "2027-01-20T04:55:01Z",
+          "Content-Type": "application/json",
+          "X-Client-Version": "4.2.0",
+          "User-Agent": "curl/8.7.1",
+          "Accept": "*/*"
+        },
+        "request_body": null,
+        "status": 200,
+        "response": {
+          "attempt_id": "att_a6cwsg",
+          "candidate_id": "C-1",
+          "state": "DISCONNECTED",
+          "ends_at": "2027-01-20T05:30:00Z",
+          "rejoin_count": 1,
+          "rejoins_remaining": 2
+        },
+        "expected": {
+          "fields": {
+            "state": "DISCONNECTED",
+            "rejoin_count": 1
+          }
+        },
+        "check": "PASS",
+        "problems": [],
+        "transport_retries": []
+      },
+      {
+        "label": "rejoin with rotated token",
+        "method": "POST",
+        "path": "/v2/attempts/att_a6cwsg/rejoin",
+        "x_sim_time": "2027-01-20T04:55:03Z",
+        "headers": {
+          "X-Sim-Time": "2027-01-20T04:55:03Z",
+          "Content-Type": "application/json",
+          "X-Client-Version": "4.2.0",
+          "User-Agent": "curl/8.7.1",
+          "Accept": "*/*",
+          "Authorization": "Bearer <REDACTED:session19>",
+          "X-Device-Id": "laptop-A"
+        },
+        "request_body": {
+          "rejoin_token": "<REDACTED:rejoin21>",
+          "device": {
+            "os": "windows",
+            "fingerprint": "a3f9c1e7"
+          }
+        },
+        "status": 200,
+        "response": {
+          "attempt_id": "att_a6cwsg",
+          "state": "ACTIVE",
+          "ends_at": "2027-01-20T05:30:00Z",
+          "rejoin_token": "<REDACTED:rejoin22>",
+          "rejoin_count": 2,
+          "rejoins_remaining": 1
+        },
+        "expected": {
+          "status": 200,
+          "fields": {
+            "state": "ACTIVE",
+            "rejoin_count": 2,
+            "rejoins_remaining": 1,
+            "ends_at": "2027-01-20T05:30:00Z",
+            "rejoin_token": "a new value (different from previous)"
+          }
+        },
+        "check": "PASS",
+        "problems": [],
+        "transport_retries": []
+      }
+    ],
+    "notes": []
+  },
+  {
+    "case": "TC-10",
+    "title": "Replay-safe window (corrected)",
+    "steps": [
+      {
+        "label": "reset",
+        "method": "POST",
+        "path": "/sandbox/reset",
+        "x_sim_time": "2027-01-20T04:00:00Z",
+        "headers": {
+          "X-Sim-Time": "2027-01-20T04:00:00Z",
+          "Content-Type": "application/json",
+          "X-Client-Version": "4.2.0",
+          "User-Agent": "curl/8.7.1",
+          "Accept": "*/*"
+        },
+        "request_body": null,
+        "status": 200,
+        "response": {
+          "reset": true,
+          "sim_time": "2027-01-20T04:00:00Z"
+        },
+        "expected": {},
+        "check": "INFO",
+        "problems": [],
+        "transport_retries": []
+      },
+      {
+        "label": "session C-1",
+        "method": "POST",
+        "path": "/sandbox/session",
+        "x_sim_time": "2027-01-20T04:00:00Z",
+        "headers": {
+          "X-Sim-Time": "2027-01-20T04:00:00Z",
+          "Content-Type": "application/json",
+          "X-Client-Version": "4.2.0",
+          "User-Agent": "curl/8.7.1",
+          "Accept": "*/*"
+        },
+        "request_body": {
+          "candidate_id": "C-1"
+        },
+        "status": 201,
+        "response": {
+          "session_token": "<REDACTED:session23>",
+          "candidate_id": "C-1",
+          "expires_at": "2027-01-20T06:00:00Z"
+        },
+        "expected": {},
+        "check": "INFO",
+        "problems": [],
+        "transport_retries": []
+      },
+      {
+        "label": "join",
+        "method": "POST",
+        "path": "/v2/exams/MOCK-101/attempts",
+        "x_sim_time": "2027-01-20T04:25:00Z",
+        "headers": {
+          "X-Sim-Time": "2027-01-20T04:25:00Z",
+          "Content-Type": "application/json",
+          "X-Client-Version": "4.2.0",
+          "User-Agent": "curl/8.7.1",
+          "Accept": "*/*",
+          "Authorization": "Bearer <REDACTED:session23>",
+          "X-Device-Id": "laptop-A",
+          "Idempotency-Key": "7de95c91-eb68-46c7-bc86-a2d8b1319602"
+        },
+        "request_body": {
+          "candidate_id": "C-1",
+          "device": {
+            "os": "windows",
+            "fingerprint": "a3f9c1e7"
+          },
+          "consent": {
+            "recording": true
+          }
+        },
+        "status": 201,
+        "response": {
+          "attempt_id": "att_7dgzp7",
+          "state": "ACTIVE",
+          "clock_started_at": "2027-01-20T04:30:00Z",
+          "ends_at": "2027-01-20T05:30:00Z",
+          "rejoin_token": "<REDACTED:rejoin24>",
+          "rejoin_count": 0,
+          "rejoins_remaining": 3
+        },
+        "expected": {
+          "status": 201
+        },
+        "check": "PASS",
+        "problems": [],
+        "transport_retries": []
+      },
+      {
+        "label": "network-down",
+        "method": "POST",
+        "path": "/sandbox/attempts/att_7dgzp7/network-down",
+        "x_sim_time": "2027-01-20T04:50:05Z",
+        "headers": {
+          "X-Sim-Time": "2027-01-20T04:50:05Z",
+          "Content-Type": "application/json",
+          "X-Client-Version": "4.2.0",
+          "User-Agent": "curl/8.7.1",
+          "Accept": "*/*"
+        },
+        "request_body": null,
+        "status": 200,
+        "response": {
+          "attempt_id": "att_7dgzp7",
+          "network": "down",
+          "state": "ACTIVE",
+          "last_heartbeat_at": "2027-01-20T04:50:00Z"
+        },
+        "expected": {},
+        "check": "INFO",
+        "problems": [],
+        "transport_retries": []
+      },
+      {
+        "label": "rejoin",
+        "method": "POST",
+        "path": "/v2/attempts/att_7dgzp7/rejoin",
+        "x_sim_time": "2027-01-20T04:51:00Z",
+        "headers": {
+          "X-Sim-Time": "2027-01-20T04:51:00Z",
+          "Content-Type": "application/json",
+          "X-Client-Version": "4.2.0",
+          "User-Agent": "curl/8.7.1",
+          "Accept": "*/*",
+          "Authorization": "Bearer <REDACTED:session23>",
+          "X-Device-Id": "laptop-A"
+        },
+        "request_body": {
+          "rejoin_token": "<REDACTED:rejoin24>",
+          "device": {
+            "os": "windows",
+            "fingerprint": "a3f9c1e7"
+          }
+        },
+        "status": 200,
+        "response": {
+          "attempt_id": "att_7dgzp7",
+          "state": "ACTIVE",
+          "ends_at": "2027-01-20T05:30:00Z",
+          "rejoin_token": "<REDACTED:rejoin25>",
+          "rejoin_count": 1,
+          "rejoins_remaining": 2
+        },
+        "expected": {
+          "status": 200,
+          "fields": {
+            "state": "ACTIVE",
+            "rejoin_count": 1,
+            "rejoins_remaining": 2,
+            "ends_at": "2027-01-20T05:30:00Z",
+            "rejoin_token": "a new value (different from previous)"
+          }
+        },
+        "check": "PASS",
+        "problems": [],
+        "transport_retries": []
+      },
+      {
+        "label": "same token +4 s same device",
+        "method": "POST",
+        "path": "/v2/attempts/att_7dgzp7/rejoin",
+        "x_sim_time": "2027-01-20T04:51:04Z",
+        "headers": {
+          "X-Sim-Time": "2027-01-20T04:51:04Z",
+          "Content-Type": "application/json",
+          "X-Client-Version": "4.2.0",
+          "User-Agent": "curl/8.7.1",
+          "Accept": "*/*",
+          "Authorization": "Bearer <REDACTED:session23>",
+          "X-Device-Id": "laptop-A"
+        },
+        "request_body": {
+          "rejoin_token": "<REDACTED:rejoin24>",
+          "device": {
+            "os": "windows",
+            "fingerprint": "a3f9c1e7"
+          }
+        },
+        "status": 200,
+        "response": {
+          "attempt_id": "att_7dgzp7",
+          "state": "ACTIVE",
+          "ends_at": "2027-01-20T05:30:00Z",
+          "rejoin_token": "<REDACTED:rejoin25>",
+          "rejoin_count": 1,
+          "rejoins_remaining": 2
+        },
+        "expected": {
+          "status": 200,
+          "fields": {
+            "rejoin_token": "<REDACTED:rejoin25>",
+            "rejoin_count": 1,
+            "rejoins_remaining": 2
+          }
+        },
+        "check": "PASS",
+        "problems": [],
+        "transport_retries": []
+      },
+      {
+        "label": "proctor view",
+        "method": "GET",
+        "path": "/sandbox/attempts/att_7dgzp7",
+        "x_sim_time": "2027-01-20T04:51:05Z",
+        "headers": {
+          "X-Sim-Time": "2027-01-20T04:51:05Z",
+          "Content-Type": "application/json",
+          "X-Client-Version": "4.2.0",
+          "User-Agent": "curl/8.7.1",
+          "Accept": "*/*"
+        },
+        "request_body": null,
+        "status": 200,
+        "response": {
+          "attempt_id": "att_7dgzp7",
+          "candidate_id": "C-1",
+          "state": "ACTIVE",
+          "ends_at": "2027-01-20T05:30:00Z",
+          "rejoin_count": 1,
+          "rejoins_remaining": 2
+        },
+        "expected": {
+          "fields": {
+            "rejoin_count": 1
+          }
+        },
+        "check": "PASS",
+        "problems": [],
+        "transport_retries": []
+      },
+      {
+        "label": "same token +20 s (outside window)",
+        "method": "POST",
+        "path": "/v2/attempts/att_7dgzp7/rejoin",
+        "x_sim_time": "2027-01-20T04:51:20Z",
+        "headers": {
+          "X-Sim-Time": "2027-01-20T04:51:20Z",
+          "Content-Type": "application/json",
+          "X-Client-Version": "4.2.0",
+          "User-Agent": "curl/8.7.1",
+          "Accept": "*/*",
+          "Authorization": "Bearer <REDACTED:session23>",
+          "X-Device-Id": "laptop-A"
+        },
+        "request_body": {
+          "rejoin_token": "<REDACTED:rejoin24>",
+          "device": {
+            "os": "windows",
+            "fingerprint": "a3f9c1e7"
+          }
+        },
+        "status": 401,
+        "response": {
+          "error": {
+            "code": "REJOIN_TOKEN_INVALID",
+            "message": "Rejoin token is not valid"
+          }
+        },
+        "expected": {
+          "status": 401,
+          "fields": {
+            "error.code": "REJOIN_TOKEN_INVALID"
+          }
+        },
+        "check": "PASS",
+        "problems": [],
+        "transport_retries": []
+      }
+    ],
+    "notes": []
+  },
+  {
+    "case": "TC-11",
+    "title": "Force reconnect after limit used up",
+    "steps": [
+      {
+        "label": "reset",
+        "method": "POST",
+        "path": "/sandbox/reset",
+        "x_sim_time": "2027-01-20T04:00:00Z",
+        "headers": {
+          "X-Sim-Time": "2027-01-20T04:00:00Z",
+          "Content-Type": "application/json",
+          "X-Client-Version": "4.2.0",
+          "User-Agent": "curl/8.7.1",
+          "Accept": "*/*"
+        },
+        "request_body": null,
+        "status": 200,
+        "response": {
+          "reset": true,
+          "sim_time": "2027-01-20T04:00:00Z"
+        },
+        "expected": {},
+        "check": "INFO",
+        "problems": [],
+        "transport_retries": []
+      },
+      {
+        "label": "session C-1",
+        "method": "POST",
+        "path": "/sandbox/session",
+        "x_sim_time": "2027-01-20T04:00:00Z",
+        "headers": {
+          "X-Sim-Time": "2027-01-20T04:00:00Z",
+          "Content-Type": "application/json",
+          "X-Client-Version": "4.2.0",
+          "User-Agent": "curl/8.7.1",
+          "Accept": "*/*"
+        },
+        "request_body": {
+          "candidate_id": "C-1"
+        },
+        "status": 201,
+        "response": {
+          "session_token": "<REDACTED:session26>",
+          "candidate_id": "C-1",
+          "expires_at": "2027-01-20T06:00:00Z"
+        },
+        "expected": {},
+        "check": "INFO",
+        "problems": [],
+        "transport_retries": []
+      },
+      {
+        "label": "join",
+        "method": "POST",
+        "path": "/v2/exams/MOCK-101/attempts",
+        "x_sim_time": "2027-01-20T04:25:00Z",
+        "headers": {
+          "X-Sim-Time": "2027-01-20T04:25:00Z",
+          "Content-Type": "application/json",
+          "X-Client-Version": "4.2.0",
+          "User-Agent": "curl/8.7.1",
+          "Accept": "*/*",
+          "Authorization": "Bearer <REDACTED:session26>",
+          "X-Device-Id": "laptop-A",
+          "Idempotency-Key": "d637f21a-e8f0-4dd2-a041-5743be392bcd"
+        },
+        "request_body": {
+          "candidate_id": "C-1",
+          "device": {
+            "os": "windows",
+            "fingerprint": "a3f9c1e7"
+          },
+          "consent": {
+            "recording": true
+          }
+        },
+        "status": 201,
+        "response": {
+          "attempt_id": "att_g6ffkj",
+          "state": "ACTIVE",
+          "clock_started_at": "2027-01-20T04:30:00Z",
+          "ends_at": "2027-01-20T05:30:00Z",
+          "rejoin_token": "<REDACTED:rejoin27>",
+          "rejoin_count": 0,
+          "rejoins_remaining": 3
+        },
+        "expected": {
+          "status": 201
+        },
+        "check": "PASS",
+        "problems": [],
+        "transport_retries": []
+      },
+      {
+        "label": "network-down",
+        "method": "POST",
+        "path": "/sandbox/attempts/att_g6ffkj/network-down",
+        "x_sim_time": "2027-01-20T04:30:05Z",
+        "headers": {
+          "X-Sim-Time": "2027-01-20T04:30:05Z",
+          "Content-Type": "application/json",
+          "X-Client-Version": "4.2.0",
+          "User-Agent": "curl/8.7.1",
+          "Accept": "*/*"
+        },
+        "request_body": null,
+        "status": 200,
+        "response": {
+          "attempt_id": "att_g6ffkj",
+          "network": "down",
+          "state": "ACTIVE",
+          "last_heartbeat_at": "2027-01-20T04:30:00Z"
+        },
+        "expected": {},
+        "check": "INFO",
+        "problems": [],
+        "transport_retries": []
+      },
+      {
+        "label": "rejoin #1",
+        "method": "POST",
+        "path": "/v2/attempts/att_g6ffkj/rejoin",
+        "x_sim_time": "2027-01-20T04:31:00Z",
+        "headers": {
+          "X-Sim-Time": "2027-01-20T04:31:00Z",
+          "Content-Type": "application/json",
+          "X-Client-Version": "4.2.0",
+          "User-Agent": "curl/8.7.1",
+          "Accept": "*/*",
+          "Authorization": "Bearer <REDACTED:session26>",
+          "X-Device-Id": "laptop-A"
+        },
+        "request_body": {
+          "rejoin_token": "<REDACTED:rejoin27>",
+          "device": {
+            "os": "windows",
+            "fingerprint": "a3f9c1e7"
+          }
+        },
+        "status": 200,
+        "response": {
+          "attempt_id": "att_g6ffkj",
+          "state": "ACTIVE",
+          "ends_at": "2027-01-20T05:30:00Z",
+          "rejoin_token": "<REDACTED:rejoin28>",
+          "rejoin_count": 1,
+          "rejoins_remaining": 2
+        },
+        "expected": {
+          "status": 200,
+          "fields": {
+            "state": "ACTIVE",
+            "rejoin_count": 1,
+            "rejoins_remaining": 2,
+            "ends_at": "2027-01-20T05:30:00Z",
+            "rejoin_token": "a new value (different from previous)"
+          }
+        },
+        "check": "PASS",
+        "problems": [],
+        "transport_retries": []
+      },
+      {
+        "label": "network-down",
+        "method": "POST",
+        "path": "/sandbox/attempts/att_g6ffkj/network-down",
+        "x_sim_time": "2027-01-20T04:35:05Z",
+        "headers": {
+          "X-Sim-Time": "2027-01-20T04:35:05Z",
+          "Content-Type": "application/json",
+          "X-Client-Version": "4.2.0",
+          "User-Agent": "curl/8.7.1",
+          "Accept": "*/*"
+        },
+        "request_body": null,
+        "status": 200,
+        "response": {
+          "attempt_id": "att_g6ffkj",
+          "network": "down",
+          "state": "ACTIVE",
+          "last_heartbeat_at": "2027-01-20T04:35:00Z"
+        },
+        "expected": {},
+        "check": "INFO",
+        "problems": [],
+        "transport_retries": []
+      },
+      {
+        "label": "rejoin #2",
+        "method": "POST",
+        "path": "/v2/attempts/att_g6ffkj/rejoin",
+        "x_sim_time": "2027-01-20T04:36:00Z",
+        "headers": {
+          "X-Sim-Time": "2027-01-20T04:36:00Z",
+          "Content-Type": "application/json",
+          "X-Client-Version": "4.2.0",
+          "User-Agent": "curl/8.7.1",
+          "Accept": "*/*",
+          "Authorization": "Bearer <REDACTED:session26>",
+          "X-Device-Id": "laptop-A"
+        },
+        "request_body": {
+          "rejoin_token": "<REDACTED:rejoin28>",
+          "device": {
+            "os": "windows",
+            "fingerprint": "a3f9c1e7"
+          }
+        },
+        "status": 200,
+        "response": {
+          "attempt_id": "att_g6ffkj",
+          "state": "ACTIVE",
+          "ends_at": "2027-01-20T05:30:00Z",
+          "rejoin_token": "<REDACTED:rejoin29>",
+          "rejoin_count": 2,
+          "rejoins_remaining": 1
+        },
+        "expected": {
+          "status": 200,
+          "fields": {
+            "state": "ACTIVE",
+            "rejoin_count": 2,
+            "rejoins_remaining": 1,
+            "ends_at": "2027-01-20T05:30:00Z",
+            "rejoin_token": "a new value (different from previous)"
+          }
+        },
+        "check": "PASS",
+        "problems": [],
+        "transport_retries": []
+      },
+      {
+        "label": "network-down",
+        "method": "POST",
+        "path": "/sandbox/attempts/att_g6ffkj/network-down",
+        "x_sim_time": "2027-01-20T04:40:05Z",
+        "headers": {
+          "X-Sim-Time": "2027-01-20T04:40:05Z",
+          "Content-Type": "application/json",
+          "X-Client-Version": "4.2.0",
+          "User-Agent": "curl/8.7.1",
+          "Accept": "*/*"
+        },
+        "request_body": null,
+        "status": 200,
+        "response": {
+          "attempt_id": "att_g6ffkj",
+          "network": "down",
+          "state": "ACTIVE",
+          "last_heartbeat_at": "2027-01-20T04:40:00Z"
+        },
+        "expected": {},
+        "check": "INFO",
+        "problems": [],
+        "transport_retries": []
+      },
+      {
+        "label": "rejoin #3",
+        "method": "POST",
+        "path": "/v2/attempts/att_g6ffkj/rejoin",
+        "x_sim_time": "2027-01-20T04:41:00Z",
+        "headers": {
+          "X-Sim-Time": "2027-01-20T04:41:00Z",
+          "Content-Type": "application/json",
+          "X-Client-Version": "4.2.0",
+          "User-Agent": "curl/8.7.1",
+          "Accept": "*/*",
+          "Authorization": "Bearer <REDACTED:session26>",
+          "X-Device-Id": "laptop-A"
+        },
+        "request_body": {
+          "rejoin_token": "<REDACTED:rejoin29>",
+          "device": {
+            "os": "windows",
+            "fingerprint": "a3f9c1e7"
+          }
+        },
+        "status": 423,
+        "response": {
+          "error": {
+            "code": "ATTEMPT_LOCKED",
+            "message": "Rejoin limit reached; attempt is locked"
+          }
+        },
+        "expected": {
+          "status": 200,
+          "fields": {
+            "state": "ACTIVE",
+            "rejoin_count": 3,
+            "rejoins_remaining": 0,
+            "ends_at": "2027-01-20T05:30:00Z",
+            "rejoin_token": "a new value (different from previous)"
+          }
+        },
+        "check": "FAIL",
+        "problems": [
+          "status 423 != 200",
+          "state='<missing>' expected 'ACTIVE'",
+          "rejoin_count='<missing>' expected 3",
+          "rejoins_remaining='<missing>' expected 0",
+          "ends_at='<missing>' expected '2027-01-20T05:30:00Z'",
+          "rejoin_token='<missing>' expected 'a new value (different from previous)'"
+        ],
+        "transport_retries": []
+      }
+    ],
+    "notes": [
+      "BLOCKED: cycle 3 rejoin failed"
+    ]
+  },
+  {
+    "case": "TC-12",
+    "title": "Quick restart = resume",
+    "steps": [
+      {
+        "label": "reset",
+        "method": "POST",
+        "path": "/sandbox/reset",
+        "x_sim_time": "2027-01-20T04:00:00Z",
+        "headers": {
+          "X-Sim-Time": "2027-01-20T04:00:00Z",
+          "Content-Type": "application/json",
+          "X-Client-Version": "4.2.0",
+          "User-Agent": "curl/8.7.1",
+          "Accept": "*/*"
+        },
+        "request_body": null,
+        "status": 200,
+        "response": {
+          "reset": true,
+          "sim_time": "2027-01-20T04:00:00Z"
+        },
+        "expected": {},
+        "check": "INFO",
+        "problems": [],
+        "transport_retries": []
+      },
+      {
+        "label": "session C-1",
+        "method": "POST",
+        "path": "/sandbox/session",
+        "x_sim_time": "2027-01-20T04:00:00Z",
+        "headers": {
+          "X-Sim-Time": "2027-01-20T04:00:00Z",
+          "Content-Type": "application/json",
+          "X-Client-Version": "4.2.0",
+          "User-Agent": "curl/8.7.1",
+          "Accept": "*/*"
+        },
+        "request_body": {
+          "candidate_id": "C-1"
+        },
+        "status": 201,
+        "response": {
+          "session_token": "<REDACTED:session30>",
+          "candidate_id": "C-1",
+          "expires_at": "2027-01-20T06:00:00Z"
+        },
+        "expected": {},
+        "check": "INFO",
+        "problems": [],
+        "transport_retries": []
+      },
+      {
+        "label": "join",
+        "method": "POST",
+        "path": "/v2/exams/MOCK-101/attempts",
+        "x_sim_time": "2027-01-20T04:25:00Z",
+        "headers": {
+          "X-Sim-Time": "2027-01-20T04:25:00Z",
+          "Content-Type": "application/json",
+          "X-Client-Version": "4.2.0",
+          "User-Agent": "curl/8.7.1",
+          "Accept": "*/*",
+          "Authorization": "Bearer <REDACTED:session30>",
+          "X-Device-Id": "laptop-A",
+          "Idempotency-Key": "625f1711-7411-43f0-933f-129b3885e765"
+        },
+        "request_body": {
+          "candidate_id": "C-1",
+          "device": {
+            "os": "windows",
+            "fingerprint": "a3f9c1e7"
+          },
+          "consent": {
+            "recording": true
+          }
+        },
+        "status": 201,
+        "response": {
+          "attempt_id": "att_hqz2wn",
+          "state": "ACTIVE",
+          "clock_started_at": "2027-01-20T04:30:00Z",
+          "ends_at": "2027-01-20T05:30:00Z",
+          "rejoin_token": "<REDACTED:rejoin31>",
+          "rejoin_count": 0,
+          "rejoins_remaining": 3
+        },
+        "expected": {
+          "status": 201
+        },
+        "check": "PASS",
+        "problems": [],
+        "transport_retries": []
+      },
+      {
+        "label": "network-down",
+        "method": "POST",
+        "path": "/sandbox/attempts/att_hqz2wn/network-down",
+        "x_sim_time": "2027-01-20T04:50:02Z",
+        "headers": {
+          "X-Sim-Time": "2027-01-20T04:50:02Z",
+          "Content-Type": "application/json",
+          "X-Client-Version": "4.2.0",
+          "User-Agent": "curl/8.7.1",
+          "Accept": "*/*"
+        },
+        "request_body": null,
+        "status": 200,
+        "response": {
+          "attempt_id": "att_hqz2wn",
+          "network": "down",
+          "state": "ACTIVE",
+          "last_heartbeat_at": "2027-01-20T04:50:00Z"
+        },
+        "expected": {},
+        "check": "INFO",
+        "problems": [],
+        "transport_retries": []
+      },
+      {
+        "label": "rejoin 12 s after heartbeat",
+        "method": "POST",
+        "path": "/v2/attempts/att_hqz2wn/rejoin",
+        "x_sim_time": "2027-01-20T04:50:12Z",
+        "headers": {
+          "X-Sim-Time": "2027-01-20T04:50:12Z",
+          "Content-Type": "application/json",
+          "X-Client-Version": "4.2.0",
+          "User-Agent": "curl/8.7.1",
+          "Accept": "*/*",
+          "Authorization": "Bearer <REDACTED:session30>",
+          "X-Device-Id": "laptop-A"
+        },
+        "request_body": {
+          "rejoin_token": "<REDACTED:rejoin31>",
+          "device": {
+            "os": "windows",
+            "fingerprint": "a3f9c1e7"
+          }
+        },
+        "status": 200,
+        "response": {
+          "attempt_id": "att_hqz2wn",
+          "state": "ACTIVE",
+          "ends_at": "2027-01-20T05:30:00Z",
+          "rejoin_token": "<REDACTED:rejoin32>",
+          "rejoin_count": 0,
+          "rejoins_remaining": 3
+        },
+        "expected": {
+          "status": 200,
+          "fields": {
+            "state": "ACTIVE",
+            "rejoin_count": 0,
+            "rejoin_token": "a new value (different from previous)"
+          }
+        },
+        "check": "PASS",
+        "problems": [],
+        "transport_retries": []
+      }
+    ],
+    "notes": []
+  },
+  {
+    "case": "TC-13",
+    "title": "Rejoin from another device (corrected)",
+    "steps": [
+      {
+        "label": "reset",
+        "method": "POST",
+        "path": "/sandbox/reset",
+        "x_sim_time": "2027-01-20T04:00:00Z",
+        "headers": {
+          "X-Sim-Time": "2027-01-20T04:00:00Z",
+          "Content-Type": "application/json",
+          "X-Client-Version": "4.2.0",
+          "User-Agent": "curl/8.7.1",
+          "Accept": "*/*"
+        },
+        "request_body": null,
+        "status": 200,
+        "response": {
+          "reset": true,
+          "sim_time": "2027-01-20T04:00:00Z"
+        },
+        "expected": {},
+        "check": "INFO",
+        "problems": [],
+        "transport_retries": []
+      },
+      {
+        "label": "session C-1",
+        "method": "POST",
+        "path": "/sandbox/session",
+        "x_sim_time": "2027-01-20T04:00:00Z",
+        "headers": {
+          "X-Sim-Time": "2027-01-20T04:00:00Z",
+          "Content-Type": "application/json",
+          "X-Client-Version": "4.2.0",
+          "User-Agent": "curl/8.7.1",
+          "Accept": "*/*"
+        },
+        "request_body": {
+          "candidate_id": "C-1"
+        },
+        "status": 201,
+        "response": {
+          "session_token": "<REDACTED:session33>",
+          "candidate_id": "C-1",
+          "expires_at": "2027-01-20T06:00:00Z"
+        },
+        "expected": {},
+        "check": "INFO",
+        "problems": [],
+        "transport_retries": []
+      },
+      {
+        "label": "join",
+        "method": "POST",
+        "path": "/v2/exams/MOCK-101/attempts",
+        "x_sim_time": "2027-01-20T04:25:00Z",
+        "headers": {
+          "X-Sim-Time": "2027-01-20T04:25:00Z",
+          "Content-Type": "application/json",
+          "X-Client-Version": "4.2.0",
+          "User-Agent": "curl/8.7.1",
+          "Accept": "*/*",
+          "Authorization": "Bearer <REDACTED:session33>",
+          "X-Device-Id": "laptop-A",
+          "Idempotency-Key": "bc45ce2d-2e50-4293-b37c-4d5ff1aea18d"
+        },
+        "request_body": {
+          "candidate_id": "C-1",
+          "device": {
+            "os": "windows",
+            "fingerprint": "a3f9c1e7"
+          },
+          "consent": {
+            "recording": true
+          }
+        },
+        "status": 201,
+        "response": {
+          "attempt_id": "att_vdk86p",
+          "state": "ACTIVE",
+          "clock_started_at": "2027-01-20T04:30:00Z",
+          "ends_at": "2027-01-20T05:30:00Z",
+          "rejoin_token": "<REDACTED:rejoin34>",
+          "rejoin_count": 0,
+          "rejoins_remaining": 3
+        },
+        "expected": {
+          "status": 201
+        },
+        "check": "PASS",
+        "problems": [],
+        "transport_retries": []
+      },
+      {
+        "label": "network-down",
+        "method": "POST",
+        "path": "/sandbox/attempts/att_vdk86p/network-down",
+        "x_sim_time": "2027-01-20T04:50:05Z",
+        "headers": {
+          "X-Sim-Time": "2027-01-20T04:50:05Z",
+          "Content-Type": "application/json",
+          "X-Client-Version": "4.2.0",
+          "User-Agent": "curl/8.7.1",
+          "Accept": "*/*"
+        },
+        "request_body": null,
+        "status": 200,
+        "response": {
+          "attempt_id": "att_vdk86p",
+          "network": "down",
+          "state": "ACTIVE",
+          "last_heartbeat_at": "2027-01-20T04:50:00Z"
+        },
+        "expected": {},
+        "check": "INFO",
+        "problems": [],
+        "transport_retries": []
+      },
+      {
+        "label": "rejoin from laptop-B",
+        "method": "POST",
+        "path": "/v2/attempts/att_vdk86p/rejoin",
+        "x_sim_time": "2027-01-20T04:51:00Z",
+        "headers": {
+          "X-Sim-Time": "2027-01-20T04:51:00Z",
+          "Content-Type": "application/json",
+          "X-Client-Version": "4.2.0",
+          "User-Agent": "curl/8.7.1",
+          "Accept": "*/*",
+          "Authorization": "Bearer <REDACTED:session33>",
+          "X-Device-Id": "laptop-B"
+        },
+        "request_body": {
+          "rejoin_token": "<REDACTED:rejoin34>",
+          "device": {
+            "os": "windows",
+            "fingerprint": "a3f9c1e7"
+          }
+        },
+        "status": 403,
+        "response": {
+          "error": {
+            "code": "DEVICE_MISMATCH",
+            "message": "Rejoin from a device that is not allowed"
+          }
+        },
+        "expected": {
+          "status": 403,
+          "fields": {
+            "error.code": "DEVICE_MISMATCH"
+          }
+        },
+        "check": "PASS",
+        "problems": [],
+        "transport_retries": []
+      },
+      {
+        "label": "proctor view",
+        "method": "GET",
+        "path": "/sandbox/attempts/att_vdk86p",
+        "x_sim_time": "2027-01-20T04:51:01Z",
+        "headers": {
+          "X-Sim-Time": "2027-01-20T04:51:01Z",
+          "Content-Type": "application/json",
+          "X-Client-Version": "4.2.0",
+          "User-Agent": "curl/8.7.1",
+          "Accept": "*/*"
+        },
+        "request_body": null,
+        "status": 200,
+        "response": {
+          "attempt_id": "att_vdk86p",
+          "candidate_id": "C-1",
+          "state": "DISCONNECTED",
+          "ends_at": "2027-01-20T05:30:00Z",
+          "rejoin_count": 0,
+          "rejoins_remaining": 3
+        },
+        "expected": {
+          "fields": {
+            "state": "DISCONNECTED",
+            "rejoin_count": 0,
+            "rejoins_remaining": 3
+          }
+        },
+        "check": "PASS",
+        "problems": [],
+        "transport_retries": []
+      },
+      {
+        "label": "rejoin from laptop-A",
+        "method": "POST",
+        "path": "/v2/attempts/att_vdk86p/rejoin",
+        "x_sim_time": "2027-01-20T04:51:03Z",
+        "headers": {
+          "X-Sim-Time": "2027-01-20T04:51:03Z",
+          "Content-Type": "application/json",
+          "X-Client-Version": "4.2.0",
+          "User-Agent": "curl/8.7.1",
+          "Accept": "*/*",
+          "Authorization": "Bearer <REDACTED:session33>",
+          "X-Device-Id": "laptop-A"
+        },
+        "request_body": {
+          "rejoin_token": "<REDACTED:rejoin34>",
+          "device": {
+            "os": "windows",
+            "fingerprint": "a3f9c1e7"
+          }
+        },
+        "status": 200,
+        "response": {
+          "attempt_id": "att_vdk86p",
+          "state": "ACTIVE",
+          "ends_at": "2027-01-20T05:30:00Z",
+          "rejoin_token": "<REDACTED:rejoin35>",
+          "rejoin_count": 1,
+          "rejoins_remaining": 2
+        },
+        "expected": {
+          "status": 200,
+          "fields": {
+            "state": "ACTIVE",
+            "rejoin_count": 1,
+            "rejoins_remaining": 2,
+            "ends_at": "2027-01-20T05:30:00Z",
+            "rejoin_token": "a new value (different from previous)"
+          }
+        },
+        "check": "PASS",
+        "problems": [],
+        "transport_retries": []
+      }
+    ],
+    "notes": []
+  },
+  {
+    "case": "TC-15",
+    "title": "Rejoin with expired session token",
+    "steps": [
+      {
+        "label": "reset",
+        "method": "POST",
+        "path": "/sandbox/reset",
+        "x_sim_time": "2027-01-20T03:00:00Z",
+        "headers": {
+          "X-Sim-Time": "2027-01-20T03:00:00Z",
+          "Content-Type": "application/json",
+          "X-Client-Version": "4.2.0",
+          "User-Agent": "curl/8.7.1",
+          "Accept": "*/*"
+        },
+        "request_body": null,
+        "status": 200,
+        "response": {
+          "reset": true,
+          "sim_time": "2027-01-20T03:00:00Z"
+        },
+        "expected": {},
+        "check": "INFO",
+        "problems": [],
+        "transport_retries": []
+      },
+      {
+        "label": "session C-1",
+        "method": "POST",
+        "path": "/sandbox/session",
+        "x_sim_time": "2027-01-20T03:00:00Z",
+        "headers": {
+          "X-Sim-Time": "2027-01-20T03:00:00Z",
+          "Content-Type": "application/json",
+          "X-Client-Version": "4.2.0",
+          "User-Agent": "curl/8.7.1",
+          "Accept": "*/*"
+        },
+        "request_body": {
+          "candidate_id": "C-1"
+        },
+        "status": 201,
+        "response": {
+          "session_token": "<REDACTED:session36>",
+          "candidate_id": "C-1",
+          "expires_at": "2027-01-20T05:00:00Z"
+        },
+        "expected": {},
+        "check": "INFO",
+        "problems": [],
+        "transport_retries": []
+      },
+      {
+        "label": "join",
+        "method": "POST",
+        "path": "/v2/exams/MOCK-101/attempts",
+        "x_sim_time": "2027-01-20T04:25:00Z",
+        "headers": {
+          "X-Sim-Time": "2027-01-20T04:25:00Z",
+          "Content-Type": "application/json",
+          "X-Client-Version": "4.2.0",
+          "User-Agent": "curl/8.7.1",
+          "Accept": "*/*",
+          "Authorization": "Bearer <REDACTED:session36>",
+          "X-Device-Id": "laptop-A",
+          "Idempotency-Key": "486f403d-c09f-47e2-a4d0-192ff6aaafa3"
+        },
+        "request_body": {
+          "candidate_id": "C-1",
+          "device": {
+            "os": "windows",
+            "fingerprint": "a3f9c1e7"
+          },
+          "consent": {
+            "recording": true
+          }
+        },
+        "status": 201,
+        "response": {
+          "attempt_id": "att_ru5gc9",
+          "state": "ACTIVE",
+          "clock_started_at": "2027-01-20T04:30:00Z",
+          "ends_at": "2027-01-20T05:30:00Z",
+          "rejoin_token": "<REDACTED:rejoin37>",
+          "rejoin_count": 0,
+          "rejoins_remaining": 3
+        },
+        "expected": {
+          "status": 201
+        },
+        "check": "PASS",
+        "problems": [],
+        "transport_retries": []
+      },
+      {
+        "label": "network-down",
+        "method": "POST",
+        "path": "/sandbox/attempts/att_ru5gc9/network-down",
+        "x_sim_time": "2027-01-20T05:01:05Z",
+        "headers": {
+          "X-Sim-Time": "2027-01-20T05:01:05Z",
+          "Content-Type": "application/json",
+          "X-Client-Version": "4.2.0",
+          "User-Agent": "curl/8.7.1",
+          "Accept": "*/*"
+        },
+        "request_body": null,
+        "status": 200,
+        "response": {
+          "attempt_id": "att_ru5gc9",
+          "network": "down",
+          "state": "ACTIVE",
+          "last_heartbeat_at": "2027-01-20T05:01:00Z"
+        },
+        "expected": {},
+        "check": "INFO",
+        "problems": [],
+        "transport_retries": []
+      },
+      {
+        "label": "rejoin with expired session",
+        "method": "POST",
+        "path": "/v2/attempts/att_ru5gc9/rejoin",
+        "x_sim_time": "2027-01-20T05:02:00Z",
+        "headers": {
+          "X-Sim-Time": "2027-01-20T05:02:00Z",
+          "Content-Type": "application/json",
+          "X-Client-Version": "4.2.0",
+          "User-Agent": "curl/8.7.1",
+          "Accept": "*/*",
+          "Authorization": "Bearer <REDACTED:session36>",
+          "X-Device-Id": "laptop-A"
+        },
+        "request_body": {
+          "rejoin_token": "<REDACTED:rejoin37>",
+          "device": {
+            "os": "windows",
+            "fingerprint": "a3f9c1e7"
+          }
+        },
+        "status": 200,
+        "response": {
+          "attempt_id": "att_ru5gc9",
+          "state": "ACTIVE",
+          "ends_at": "2027-01-20T05:30:00Z",
+          "rejoin_token": "<REDACTED:rejoin39>",
+          "rejoin_count": 1,
+          "rejoins_remaining": 2,
+          "session_token": "<REDACTED:session38>"
+        },
+        "expected": {
+          "status": 200,
+          "fields": {
+            "state": "ACTIVE",
+            "session_token": "present"
+          }
+        },
+        "check": "PASS",
+        "problems": [],
+        "transport_retries": []
+      },
+      {
+        "label": "heartbeat with OLD session token",
+        "method": "POST",
+        "path": "/v2/attempts/att_ru5gc9/heartbeat",
+        "x_sim_time": "2027-01-20T05:02:05Z",
+        "headers": {
+          "X-Sim-Time": "2027-01-20T05:02:05Z",
+          "Content-Type": "application/json",
+          "X-Client-Version": "4.2.0",
+          "User-Agent": "curl/8.7.1",
+          "Accept": "*/*",
+          "Authorization": "Bearer <REDACTED:session36>"
+        },
+        "request_body": {
+          "seq": 1,
+          "sent_at": "2027-01-20T05:02:05Z"
+        },
+        "status": 401,
+        "response": {
+          "error": {
+            "code": "UNAUTHENTICATED",
+            "message": "Session token missing, invalid or expired"
+          }
+        },
+        "expected": {
+          "status": 401,
+          "fields": {
+            "error.code": "UNAUTHENTICATED"
+          }
+        },
+        "check": "PASS",
+        "problems": [],
+        "transport_retries": []
+      },
+      {
+        "label": "heartbeat with NEW session token",
+        "method": "POST",
+        "path": "/v2/attempts/att_ru5gc9/heartbeat",
+        "x_sim_time": "2027-01-20T05:02:08Z",
+        "headers": {
+          "X-Sim-Time": "2027-01-20T05:02:08Z",
+          "Content-Type": "application/json",
+          "X-Client-Version": "4.2.0",
+          "User-Agent": "curl/8.7.1",
+          "Accept": "*/*",
+          "Authorization": "Bearer <REDACTED:session38>"
+        },
+        "request_body": {
+          "seq": 2,
+          "sent_at": "2027-01-20T05:02:08Z"
+        },
+        "status": 200,
+        "response": {
+          "accepted": true,
+          "server_time": "2027-01-20T05:02:08Z",
+          "state": "ACTIVE",
+          "ends_at": "2027-01-20T05:30:00Z"
+        },
+        "expected": {
+          "status": 200,
+          "fields": {
+            "accepted": true
+          }
+        },
+        "check": "PASS",
+        "problems": [],
+        "transport_retries": []
+      }
+    ],
+    "notes": []
+  },
+  {
+    "case": "TC-16",
+    "title": "ends_at beats the rejoin window (corrected)",
+    "steps": [
+      {
+        "label": "reset",
+        "method": "POST",
+        "path": "/sandbox/reset",
+        "x_sim_time": "2027-01-20T04:00:00Z",
+        "headers": {
+          "X-Sim-Time": "2027-01-20T04:00:00Z",
+          "Content-Type": "application/json",
+          "X-Client-Version": "4.2.0",
+          "User-Agent": "curl/8.7.1",
+          "Accept": "*/*"
+        },
+        "request_body": null,
+        "status": 200,
+        "response": {
+          "reset": true,
+          "sim_time": "2027-01-20T04:00:00Z"
+        },
+        "expected": {},
+        "check": "INFO",
+        "problems": [],
+        "transport_retries": []
+      },
+      {
+        "label": "session C-1",
+        "method": "POST",
+        "path": "/sandbox/session",
+        "x_sim_time": "2027-01-20T04:00:00Z",
+        "headers": {
+          "X-Sim-Time": "2027-01-20T04:00:00Z",
+          "Content-Type": "application/json",
+          "X-Client-Version": "4.2.0",
+          "User-Agent": "curl/8.7.1",
+          "Accept": "*/*"
+        },
+        "request_body": {
+          "candidate_id": "C-1"
+        },
+        "status": 201,
+        "response": {
+          "session_token": "<REDACTED:session40>",
+          "candidate_id": "C-1",
+          "expires_at": "2027-01-20T06:00:00Z"
+        },
+        "expected": {},
+        "check": "INFO",
+        "problems": [],
+        "transport_retries": []
+      },
+      {
+        "label": "join",
+        "method": "POST",
+        "path": "/v2/exams/MOCK-101/attempts",
+        "x_sim_time": "2027-01-20T04:25:00Z",
+        "headers": {
+          "X-Sim-Time": "2027-01-20T04:25:00Z",
+          "Content-Type": "application/json",
+          "X-Client-Version": "4.2.0",
+          "User-Agent": "curl/8.7.1",
+          "Accept": "*/*",
+          "Authorization": "Bearer <REDACTED:session40>",
+          "X-Device-Id": "laptop-A",
+          "Idempotency-Key": "47a7eea6-1605-4e9d-a1f5-039cd4660d2e"
+        },
+        "request_body": {
+          "candidate_id": "C-1",
+          "device": {
+            "os": "windows",
+            "fingerprint": "a3f9c1e7"
+          },
+          "consent": {
+            "recording": true
+          }
+        },
+        "status": 201,
+        "response": {
+          "attempt_id": "att_6fhxeu",
+          "state": "ACTIVE",
+          "clock_started_at": "2027-01-20T04:30:00Z",
+          "ends_at": "2027-01-20T05:30:00Z",
+          "rejoin_token": "<REDACTED:rejoin41>",
+          "rejoin_count": 0,
+          "rejoins_remaining": 3
+        },
+        "expected": {
+          "status": 201
+        },
+        "check": "PASS",
+        "problems": [],
+        "transport_retries": []
+      },
+      {
+        "label": "network-down",
+        "method": "POST",
+        "path": "/sandbox/attempts/att_6fhxeu/network-down",
+        "x_sim_time": "2027-01-20T05:28:05Z",
+        "headers": {
+          "X-Sim-Time": "2027-01-20T05:28:05Z",
+          "Content-Type": "application/json",
+          "X-Client-Version": "4.2.0",
+          "User-Agent": "curl/8.7.1",
+          "Accept": "*/*"
+        },
+        "request_body": null,
+        "status": 200,
+        "response": {
+          "attempt_id": "att_6fhxeu",
+          "network": "down",
+          "state": "ACTIVE",
+          "last_heartbeat_at": "2027-01-20T05:28:00Z"
+        },
+        "expected": {},
+        "check": "INFO",
+        "problems": [],
+        "transport_retries": []
+      },
+      {
+        "label": "rejoin 11:00:20 IST",
+        "method": "POST",
+        "path": "/v2/attempts/att_6fhxeu/rejoin",
+        "x_sim_time": "2027-01-20T05:30:20Z",
+        "headers": {
+          "X-Sim-Time": "2027-01-20T05:30:20Z",
+          "Content-Type": "application/json",
+          "X-Client-Version": "4.2.0",
+          "User-Agent": "curl/8.7.1",
+          "Accept": "*/*",
+          "Authorization": "Bearer <REDACTED:session40>",
+          "X-Device-Id": "laptop-A"
+        },
+        "request_body": {
+          "rejoin_token": "<REDACTED:rejoin41>",
+          "device": {
+            "os": "windows",
+            "fingerprint": "a3f9c1e7"
+          }
+        },
+        "status": 409,
+        "response": {
+          "error": {
+            "code": "ATTEMPT_CLOSED",
+            "message": "Attempt is closed",
+            "details": {
+              "state": "AUTO_SUBMITTED"
+            }
+          }
+        },
+        "expected": {
+          "status": 409,
+          "fields": {
+            "error.code": "ATTEMPT_CLOSED",
+            "error.details.state": "AUTO_SUBMITTED"
+          }
+        },
+        "check": "PASS",
+        "problems": [],
+        "transport_retries": []
+      },
+      {
+        "label": "reset",
+        "method": "POST",
+        "path": "/sandbox/reset",
+        "x_sim_time": "2027-01-20T04:00:00Z",
+        "headers": {
+          "X-Sim-Time": "2027-01-20T04:00:00Z",
+          "Content-Type": "application/json",
+          "X-Client-Version": "4.2.0",
+          "User-Agent": "curl/8.7.1",
+          "Accept": "*/*"
+        },
+        "request_body": null,
+        "status": 200,
+        "response": {
+          "reset": true,
+          "sim_time": "2027-01-20T04:00:00Z"
+        },
+        "expected": {},
+        "check": "INFO",
+        "problems": [],
+        "transport_retries": []
+      },
+      {
+        "label": "session C-1",
+        "method": "POST",
+        "path": "/sandbox/session",
+        "x_sim_time": "2027-01-20T04:00:00Z",
+        "headers": {
+          "X-Sim-Time": "2027-01-20T04:00:00Z",
+          "Content-Type": "application/json",
+          "X-Client-Version": "4.2.0",
+          "User-Agent": "curl/8.7.1",
+          "Accept": "*/*"
+        },
+        "request_body": {
+          "candidate_id": "C-1"
+        },
+        "status": 201,
+        "response": {
+          "session_token": "<REDACTED:session42>",
+          "candidate_id": "C-1",
+          "expires_at": "2027-01-20T06:00:00Z"
+        },
+        "expected": {},
+        "check": "INFO",
+        "problems": [],
+        "transport_retries": []
+      },
+      {
+        "label": "join",
+        "method": "POST",
+        "path": "/v2/exams/MOCK-101/attempts",
+        "x_sim_time": "2027-01-20T04:25:00Z",
+        "headers": {
+          "X-Sim-Time": "2027-01-20T04:25:00Z",
+          "Content-Type": "application/json",
+          "X-Client-Version": "4.2.0",
+          "User-Agent": "curl/8.7.1",
+          "Accept": "*/*",
+          "Authorization": "Bearer <REDACTED:session42>",
+          "X-Device-Id": "laptop-A",
+          "Idempotency-Key": "25452c34-ac38-4e48-93fd-8da66d23ea05"
+        },
+        "request_body": {
+          "candidate_id": "C-1",
+          "device": {
+            "os": "windows",
+            "fingerprint": "a3f9c1e7"
+          },
+          "consent": {
+            "recording": true
+          }
+        },
+        "status": 201,
+        "response": {
+          "attempt_id": "att_22ap6d",
+          "state": "ACTIVE",
+          "clock_started_at": "2027-01-20T04:30:00Z",
+          "ends_at": "2027-01-20T05:30:00Z",
+          "rejoin_token": "<REDACTED:rejoin43>",
+          "rejoin_count": 0,
+          "rejoins_remaining": 3
+        },
+        "expected": {
+          "status": 201
+        },
+        "check": "PASS",
+        "problems": [],
+        "transport_retries": []
+      },
+      {
+        "label": "network-down",
+        "method": "POST",
+        "path": "/sandbox/attempts/att_22ap6d/network-down",
+        "x_sim_time": "2027-01-20T05:28:05Z",
+        "headers": {
+          "X-Sim-Time": "2027-01-20T05:28:05Z",
+          "Content-Type": "application/json",
+          "X-Client-Version": "4.2.0",
+          "User-Agent": "curl/8.7.1",
+          "Accept": "*/*"
+        },
+        "request_body": null,
+        "status": 200,
+        "response": {
+          "attempt_id": "att_22ap6d",
+          "network": "down",
+          "state": "ACTIVE",
+          "last_heartbeat_at": "2027-01-20T05:28:00Z"
+        },
+        "expected": {},
+        "check": "INFO",
+        "problems": [],
+        "transport_retries": []
+      },
+      {
+        "label": "rejoin 11:00:00 IST",
+        "method": "POST",
+        "path": "/v2/attempts/att_22ap6d/rejoin",
+        "x_sim_time": "2027-01-20T05:30:00Z",
+        "headers": {
+          "X-Sim-Time": "2027-01-20T05:30:00Z",
+          "Content-Type": "application/json",
+          "X-Client-Version": "4.2.0",
+          "User-Agent": "curl/8.7.1",
+          "Accept": "*/*",
+          "Authorization": "Bearer <REDACTED:session42>",
+          "X-Device-Id": "laptop-A"
+        },
+        "request_body": {
+          "rejoin_token": "<REDACTED:rejoin43>",
+          "device": {
+            "os": "windows",
+            "fingerprint": "a3f9c1e7"
+          }
+        },
+        "status": 409,
+        "response": {
+          "error": {
+            "code": "ATTEMPT_CLOSED",
+            "message": "Attempt is closed",
+            "details": {
+              "state": "AUTO_SUBMITTED"
+            }
+          }
+        },
+        "expected": {
+          "status": 409,
+          "fields": {
+            "error.code": "ATTEMPT_CLOSED",
+            "error.details.state": "AUTO_SUBMITTED"
+          }
+        },
+        "check": "PASS",
+        "problems": [],
+        "transport_retries": []
+      },
+      {
+        "label": "reset",
+        "method": "POST",
+        "path": "/sandbox/reset",
+        "x_sim_time": "2027-01-20T04:00:00Z",
+        "headers": {
+          "X-Sim-Time": "2027-01-20T04:00:00Z",
+          "Content-Type": "application/json",
+          "X-Client-Version": "4.2.0",
+          "User-Agent": "curl/8.7.1",
+          "Accept": "*/*"
+        },
+        "request_body": null,
+        "status": 200,
+        "response": {
+          "reset": true,
+          "sim_time": "2027-01-20T04:00:00Z"
+        },
+        "expected": {},
+        "check": "INFO",
+        "problems": [],
+        "transport_retries": []
+      },
+      {
+        "label": "session C-1",
+        "method": "POST",
+        "path": "/sandbox/session",
+        "x_sim_time": "2027-01-20T04:00:00Z",
+        "headers": {
+          "X-Sim-Time": "2027-01-20T04:00:00Z",
+          "Content-Type": "application/json",
+          "X-Client-Version": "4.2.0",
+          "User-Agent": "curl/8.7.1",
+          "Accept": "*/*"
+        },
+        "request_body": {
+          "candidate_id": "C-1"
+        },
+        "status": 201,
+        "response": {
+          "session_token": "<REDACTED:session44>",
+          "candidate_id": "C-1",
+          "expires_at": "2027-01-20T06:00:00Z"
+        },
+        "expected": {},
+        "check": "INFO",
+        "problems": [],
+        "transport_retries": []
+      },
+      {
+        "label": "join",
+        "method": "POST",
+        "path": "/v2/exams/MOCK-101/attempts",
+        "x_sim_time": "2027-01-20T04:25:00Z",
+        "headers": {
+          "X-Sim-Time": "2027-01-20T04:25:00Z",
+          "Content-Type": "application/json",
+          "X-Client-Version": "4.2.0",
+          "User-Agent": "curl/8.7.1",
+          "Accept": "*/*",
+          "Authorization": "Bearer <REDACTED:session44>",
+          "X-Device-Id": "laptop-A",
+          "Idempotency-Key": "36137031-6420-431b-889b-5987f07e32a7"
+        },
+        "request_body": {
+          "candidate_id": "C-1",
+          "device": {
+            "os": "windows",
+            "fingerprint": "a3f9c1e7"
+          },
+          "consent": {
+            "recording": true
+          }
+        },
+        "status": 201,
+        "response": {
+          "attempt_id": "att_5s7pex",
+          "state": "ACTIVE",
+          "clock_started_at": "2027-01-20T04:30:00Z",
+          "ends_at": "2027-01-20T05:30:00Z",
+          "rejoin_token": "<REDACTED:rejoin45>",
+          "rejoin_count": 0,
+          "rejoins_remaining": 3
+        },
+        "expected": {
+          "status": 201
+        },
+        "check": "PASS",
+        "problems": [],
+        "transport_retries": []
+      },
+      {
+        "label": "network-down",
+        "method": "POST",
+        "path": "/sandbox/attempts/att_5s7pex/network-down",
+        "x_sim_time": "2027-01-20T05:28:05Z",
+        "headers": {
+          "X-Sim-Time": "2027-01-20T05:28:05Z",
+          "Content-Type": "application/json",
+          "X-Client-Version": "4.2.0",
+          "User-Agent": "curl/8.7.1",
+          "Accept": "*/*"
+        },
+        "request_body": null,
+        "status": 200,
+        "response": {
+          "attempt_id": "att_5s7pex",
+          "network": "down",
+          "state": "ACTIVE",
+          "last_heartbeat_at": "2027-01-20T05:28:00Z"
+        },
+        "expected": {},
+        "check": "INFO",
+        "problems": [],
+        "transport_retries": []
+      },
+      {
+        "label": "rejoin 10:59:59 IST",
+        "method": "POST",
+        "path": "/v2/attempts/att_5s7pex/rejoin",
+        "x_sim_time": "2027-01-20T05:29:59Z",
+        "headers": {
+          "X-Sim-Time": "2027-01-20T05:29:59Z",
+          "Content-Type": "application/json",
+          "X-Client-Version": "4.2.0",
+          "User-Agent": "curl/8.7.1",
+          "Accept": "*/*",
+          "Authorization": "Bearer <REDACTED:session44>",
+          "X-Device-Id": "laptop-A"
+        },
+        "request_body": {
+          "rejoin_token": "<REDACTED:rejoin45>",
+          "device": {
+            "os": "windows",
+            "fingerprint": "a3f9c1e7"
+          }
+        },
+        "status": 200,
+        "response": {
+          "attempt_id": "att_5s7pex",
+          "state": "ACTIVE",
+          "ends_at": "2027-01-20T05:30:00Z",
+          "rejoin_token": "<REDACTED:rejoin46>",
+          "rejoin_count": 1,
+          "rejoins_remaining": 2
+        },
+        "expected": {
+          "status": 200,
+          "fields": {
+            "state": "ACTIVE",
+            "ends_at": "2027-01-20T05:30:00Z"
+          }
+        },
+        "check": "PASS",
+        "problems": [],
+        "transport_retries": []
+      }
+    ],
+    "notes": []
+  },
+  {
+    "case": "TC-18",
+    "title": "Proctor unlock grants one rejoin, window restarts",
+    "steps": [
+      {
+        "label": "reset",
+        "method": "POST",
+        "path": "/sandbox/reset",
+        "x_sim_time": "2027-01-20T04:00:00Z",
+        "headers": {
+          "X-Sim-Time": "2027-01-20T04:00:00Z",
+          "Content-Type": "application/json",
+          "X-Client-Version": "4.2.0",
+          "User-Agent": "curl/8.7.1",
+          "Accept": "*/*"
+        },
+        "request_body": null,
+        "status": 200,
+        "response": {
+          "reset": true,
+          "sim_time": "2027-01-20T04:00:00Z"
+        },
+        "expected": {},
+        "check": "INFO",
+        "problems": [],
+        "transport_retries": []
+      },
+      {
+        "label": "session C-1",
+        "method": "POST",
+        "path": "/sandbox/session",
+        "x_sim_time": "2027-01-20T04:00:00Z",
+        "headers": {
+          "X-Sim-Time": "2027-01-20T04:00:00Z",
+          "Content-Type": "application/json",
+          "X-Client-Version": "4.2.0",
+          "User-Agent": "curl/8.7.1",
+          "Accept": "*/*"
+        },
+        "request_body": {
+          "candidate_id": "C-1"
+        },
+        "status": 201,
+        "response": {
+          "session_token": "<REDACTED:session47>",
+          "candidate_id": "C-1",
+          "expires_at": "2027-01-20T06:00:00Z"
+        },
+        "expected": {},
+        "check": "INFO",
+        "problems": [],
+        "transport_retries": []
+      },
+      {
+        "label": "join",
+        "method": "POST",
+        "path": "/v2/exams/MOCK-101/attempts",
+        "x_sim_time": "2027-01-20T04:25:00Z",
+        "headers": {
+          "X-Sim-Time": "2027-01-20T04:25:00Z",
+          "Content-Type": "application/json",
+          "X-Client-Version": "4.2.0",
+          "User-Agent": "curl/8.7.1",
+          "Accept": "*/*",
+          "Authorization": "Bearer <REDACTED:session47>",
+          "X-Device-Id": "laptop-A",
+          "Idempotency-Key": "8f700390-d03e-46a2-82be-8c40184db1d6"
+        },
+        "request_body": {
+          "candidate_id": "C-1",
+          "device": {
+            "os": "windows",
+            "fingerprint": "a3f9c1e7"
+          },
+          "consent": {
+            "recording": true
+          }
+        },
+        "status": 201,
+        "response": {
+          "attempt_id": "att_88h73j",
+          "state": "ACTIVE",
+          "clock_started_at": "2027-01-20T04:30:00Z",
+          "ends_at": "2027-01-20T05:30:00Z",
+          "rejoin_token": "<REDACTED:rejoin48>",
+          "rejoin_count": 0,
+          "rejoins_remaining": 3
+        },
+        "expected": {
+          "status": 201
+        },
+        "check": "PASS",
+        "problems": [],
+        "transport_retries": []
+      },
+      {
+        "label": "network-down",
+        "method": "POST",
+        "path": "/sandbox/attempts/att_88h73j/network-down",
+        "x_sim_time": "2027-01-20T04:30:05Z",
+        "headers": {
+          "X-Sim-Time": "2027-01-20T04:30:05Z",
+          "Content-Type": "application/json",
+          "X-Client-Version": "4.2.0",
+          "User-Agent": "curl/8.7.1",
+          "Accept": "*/*"
+        },
+        "request_body": null,
+        "status": 200,
+        "response": {
+          "attempt_id": "att_88h73j",
+          "network": "down",
+          "state": "ACTIVE",
+          "last_heartbeat_at": "2027-01-20T04:30:00Z"
+        },
+        "expected": {},
+        "check": "INFO",
+        "problems": [],
+        "transport_retries": []
+      },
+      {
+        "label": "rejoin #1",
+        "method": "POST",
+        "path": "/v2/attempts/att_88h73j/rejoin",
+        "x_sim_time": "2027-01-20T04:31:00Z",
+        "headers": {
+          "X-Sim-Time": "2027-01-20T04:31:00Z",
+          "Content-Type": "application/json",
+          "X-Client-Version": "4.2.0",
+          "User-Agent": "curl/8.7.1",
+          "Accept": "*/*",
+          "Authorization": "Bearer <REDACTED:session47>",
+          "X-Device-Id": "laptop-A"
+        },
+        "request_body": {
+          "rejoin_token": "<REDACTED:rejoin48>",
+          "device": {
+            "os": "windows",
+            "fingerprint": "a3f9c1e7"
+          }
+        },
+        "status": 200,
+        "response": {
+          "attempt_id": "att_88h73j",
+          "state": "ACTIVE",
+          "ends_at": "2027-01-20T05:30:00Z",
+          "rejoin_token": "<REDACTED:rejoin49>",
+          "rejoin_count": 1,
+          "rejoins_remaining": 2
+        },
+        "expected": {
+          "status": 200,
+          "fields": {
+            "state": "ACTIVE",
+            "rejoin_count": 1,
+            "rejoins_remaining": 2,
+            "ends_at": "2027-01-20T05:30:00Z",
+            "rejoin_token": "a new value (different from previous)"
+          }
+        },
+        "check": "PASS",
+        "problems": [],
+        "transport_retries": []
+      },
+      {
+        "label": "network-down",
+        "method": "POST",
+        "path": "/sandbox/attempts/att_88h73j/network-down",
+        "x_sim_time": "2027-01-20T04:35:05Z",
+        "headers": {
+          "X-Sim-Time": "2027-01-20T04:35:05Z",
+          "Content-Type": "application/json",
+          "X-Client-Version": "4.2.0",
+          "User-Agent": "curl/8.7.1",
+          "Accept": "*/*"
+        },
+        "request_body": null,
+        "status": 200,
+        "response": {
+          "attempt_id": "att_88h73j",
+          "network": "down",
+          "state": "ACTIVE",
+          "last_heartbeat_at": "2027-01-20T04:35:00Z"
+        },
+        "expected": {},
+        "check": "INFO",
+        "problems": [],
+        "transport_retries": []
+      },
+      {
+        "label": "rejoin #2",
+        "method": "POST",
+        "path": "/v2/attempts/att_88h73j/rejoin",
+        "x_sim_time": "2027-01-20T04:36:00Z",
+        "headers": {
+          "X-Sim-Time": "2027-01-20T04:36:00Z",
+          "Content-Type": "application/json",
+          "X-Client-Version": "4.2.0",
+          "User-Agent": "curl/8.7.1",
+          "Accept": "*/*",
+          "Authorization": "Bearer <REDACTED:session47>",
+          "X-Device-Id": "laptop-A"
+        },
+        "request_body": {
+          "rejoin_token": "<REDACTED:rejoin49>",
+          "device": {
+            "os": "windows",
+            "fingerprint": "a3f9c1e7"
+          }
+        },
+        "status": 200,
+        "response": {
+          "attempt_id": "att_88h73j",
+          "state": "ACTIVE",
+          "ends_at": "2027-01-20T05:30:00Z",
+          "rejoin_token": "<REDACTED:rejoin50>",
+          "rejoin_count": 2,
+          "rejoins_remaining": 1
+        },
+        "expected": {
+          "status": 200,
+          "fields": {
+            "state": "ACTIVE",
+            "rejoin_count": 2,
+            "rejoins_remaining": 1,
+            "ends_at": "2027-01-20T05:30:00Z",
+            "rejoin_token": "a new value (different from previous)"
+          }
+        },
+        "check": "PASS",
+        "problems": [],
+        "transport_retries": []
+      },
+      {
+        "label": "network-down",
+        "method": "POST",
+        "path": "/sandbox/attempts/att_88h73j/network-down",
+        "x_sim_time": "2027-01-20T04:40:05Z",
+        "headers": {
+          "X-Sim-Time": "2027-01-20T04:40:05Z",
+          "Content-Type": "application/json",
+          "X-Client-Version": "4.2.0",
+          "User-Agent": "curl/8.7.1",
+          "Accept": "*/*"
+        },
+        "request_body": null,
+        "status": 200,
+        "response": {
+          "attempt_id": "att_88h73j",
+          "network": "down",
+          "state": "ACTIVE",
+          "last_heartbeat_at": "2027-01-20T04:40:00Z"
+        },
+        "expected": {},
+        "check": "INFO",
+        "problems": [],
+        "transport_retries": []
+      },
+      {
+        "label": "rejoin #3",
+        "method": "POST",
+        "path": "/v2/attempts/att_88h73j/rejoin",
+        "x_sim_time": "2027-01-20T04:41:00Z",
+        "headers": {
+          "X-Sim-Time": "2027-01-20T04:41:00Z",
+          "Content-Type": "application/json",
+          "X-Client-Version": "4.2.0",
+          "User-Agent": "curl/8.7.1",
+          "Accept": "*/*",
+          "Authorization": "Bearer <REDACTED:session47>",
+          "X-Device-Id": "laptop-A"
+        },
+        "request_body": {
+          "rejoin_token": "<REDACTED:rejoin50>",
+          "device": {
+            "os": "windows",
+            "fingerprint": "a3f9c1e7"
+          }
+        },
+        "status": 423,
+        "response": {
+          "error": {
+            "code": "ATTEMPT_LOCKED",
+            "message": "Rejoin limit reached; attempt is locked"
+          }
+        },
+        "expected": {
+          "status": 200,
+          "fields": {
+            "state": "ACTIVE",
+            "rejoin_count": 3,
+            "rejoins_remaining": 0,
+            "ends_at": "2027-01-20T05:30:00Z",
+            "rejoin_token": "a new value (different from previous)"
+          }
+        },
+        "check": "FAIL",
+        "problems": [
+          "status 423 != 200",
+          "state='<missing>' expected 'ACTIVE'",
+          "rejoin_count='<missing>' expected 3",
+          "rejoins_remaining='<missing>' expected 0",
+          "ends_at='<missing>' expected '2027-01-20T05:30:00Z'",
+          "rejoin_token='<missing>' expected 'a new value (different from previous)'"
+        ],
+        "transport_retries": []
+      }
+    ],
+    "notes": [
+      "BLOCKED: cycle 3 rejoin failed"
+    ]
+  },
+  {
+    "case": "TC-20",
+    "title": "Approved device change used later (UNCLEAR, observe only)",
+    "steps": [
+      {
+        "label": "reset",
+        "method": "POST",
+        "path": "/sandbox/reset",
+        "x_sim_time": "2027-01-20T04:00:00Z",
+        "headers": {
+          "X-Sim-Time": "2027-01-20T04:00:00Z",
+          "Content-Type": "application/json",
+          "X-Client-Version": "4.2.0",
+          "User-Agent": "curl/8.7.1",
+          "Accept": "*/*"
+        },
+        "request_body": null,
+        "status": 200,
+        "response": {
+          "reset": true,
+          "sim_time": "2027-01-20T04:00:00Z"
+        },
+        "expected": {},
+        "check": "INFO",
+        "problems": [],
+        "transport_retries": []
+      },
+      {
+        "label": "session C-1",
+        "method": "POST",
+        "path": "/sandbox/session",
+        "x_sim_time": "2027-01-20T04:00:00Z",
+        "headers": {
+          "X-Sim-Time": "2027-01-20T04:00:00Z",
+          "Content-Type": "application/json",
+          "X-Client-Version": "4.2.0",
+          "User-Agent": "curl/8.7.1",
+          "Accept": "*/*"
+        },
+        "request_body": {
+          "candidate_id": "C-1"
+        },
+        "status": 201,
+        "response": {
+          "session_token": "<REDACTED:session51>",
+          "candidate_id": "C-1",
+          "expires_at": "2027-01-20T06:00:00Z"
+        },
+        "expected": {},
+        "check": "INFO",
+        "problems": [],
+        "transport_retries": []
+      },
+      {
+        "label": "join",
+        "method": "POST",
+        "path": "/v2/exams/MOCK-101/attempts",
+        "x_sim_time": "2027-01-20T04:25:00Z",
+        "headers": {
+          "X-Sim-Time": "2027-01-20T04:25:00Z",
+          "Content-Type": "application/json",
+          "X-Client-Version": "4.2.0",
+          "User-Agent": "curl/8.7.1",
+          "Accept": "*/*",
+          "Authorization": "Bearer <REDACTED:session51>",
+          "X-Device-Id": "laptop-A",
+          "Idempotency-Key": "631744ec-2f03-41a2-a7f2-8dfa5c8e719a"
+        },
+        "request_body": {
+          "candidate_id": "C-1",
+          "device": {
+            "os": "windows",
+            "fingerprint": "a3f9c1e7"
+          },
+          "consent": {
+            "recording": true
+          }
+        },
+        "status": 201,
+        "response": {
+          "attempt_id": "att_hd4dzk",
+          "state": "ACTIVE",
+          "clock_started_at": "2027-01-20T04:30:00Z",
+          "ends_at": "2027-01-20T05:30:00Z",
+          "rejoin_token": "<REDACTED:rejoin52>",
+          "rejoin_count": 0,
+          "rejoins_remaining": 3
+        },
+        "expected": {
+          "status": 201
+        },
+        "check": "PASS",
+        "problems": [],
+        "transport_retries": []
+      },
+      {
+        "label": "proctor approve-device",
+        "method": "POST",
+        "path": "/sandbox/proctor/attempts/att_hd4dzk/approve-device",
+        "x_sim_time": "2027-01-20T04:40:00Z",
+        "headers": {
+          "X-Sim-Time": "2027-01-20T04:40:00Z",
+          "Content-Type": "application/json",
+          "X-Client-Version": "4.2.0",
+          "User-Agent": "curl/8.7.1",
+          "Accept": "*/*"
+        },
+        "request_body": null,
+        "status": 200,
+        "response": {
+          "attempt_id": "att_hd4dzk",
+          "action": "approve-device",
+          "state": "ACTIVE"
+        },
+        "expected": {},
+        "check": "INFO",
+        "problems": [],
+        "transport_retries": []
+      },
+      {
+        "label": "network-down",
+        "method": "POST",
+        "path": "/sandbox/attempts/att_hd4dzk/network-down",
+        "x_sim_time": "2027-01-20T04:45:05Z",
+        "headers": {
+          "X-Sim-Time": "2027-01-20T04:45:05Z",
+          "Content-Type": "application/json",
+          "X-Client-Version": "4.2.0",
+          "User-Agent": "curl/8.7.1",
+          "Accept": "*/*"
+        },
+        "request_body": null,
+        "status": 200,
+        "response": {
+          "attempt_id": "att_hd4dzk",
+          "network": "down",
+          "state": "ACTIVE",
+          "last_heartbeat_at": "2027-01-20T04:45:00Z"
+        },
+        "expected": {},
+        "check": "INFO",
+        "problems": [],
+        "transport_retries": []
+      },
+      {
+        "label": "rejoin from laptop-A",
+        "method": "POST",
+        "path": "/v2/attempts/att_hd4dzk/rejoin",
+        "x_sim_time": "2027-01-20T04:46:00Z",
+        "headers": {
+          "X-Sim-Time": "2027-01-20T04:46:00Z",
+          "Content-Type": "application/json",
+          "X-Client-Version": "4.2.0",
+          "User-Agent": "curl/8.7.1",
+          "Accept": "*/*",
+          "Authorization": "Bearer <REDACTED:session51>",
+          "X-Device-Id": "laptop-A"
+        },
+        "request_body": {
+          "rejoin_token": "<REDACTED:rejoin52>",
+          "device": {
+            "os": "windows",
+            "fingerprint": "a3f9c1e7"
+          }
+        },
+        "status": 200,
+        "response": {
+          "attempt_id": "att_hd4dzk",
+          "state": "ACTIVE",
+          "ends_at": "2027-01-20T05:30:00Z",
+          "rejoin_token": "<REDACTED:rejoin53>",
+          "rejoin_count": 1,
+          "rejoins_remaining": 2
+        },
+        "expected": {
+          "status": 200,
+          "fields": {
+            "state": "ACTIVE",
+            "rejoin_count": 1,
+            "rejoins_remaining": 2,
+            "ends_at": "2027-01-20T05:30:00Z",
+            "rejoin_token": "a new value (different from previous)"
+          }
+        },
+        "check": "PASS",
+        "problems": [],
+        "transport_retries": []
+      },
+      {
+        "label": "network-down",
+        "method": "POST",
+        "path": "/sandbox/attempts/att_hd4dzk/network-down",
+        "x_sim_time": "2027-01-20T04:50:05Z",
+        "headers": {
+          "X-Sim-Time": "2027-01-20T04:50:05Z",
+          "Content-Type": "application/json",
+          "X-Client-Version": "4.2.0",
+          "User-Agent": "curl/8.7.1",
+          "Accept": "*/*"
+        },
+        "request_body": null,
+        "status": 200,
+        "response": {
+          "attempt_id": "att_hd4dzk",
+          "network": "down",
+          "state": "ACTIVE",
+          "last_heartbeat_at": "2027-01-20T04:50:00Z"
+        },
+        "expected": {},
+        "check": "INFO",
+        "problems": [],
+        "transport_retries": []
+      },
+      {
+        "label": "rejoin from laptop-B",
+        "method": "POST",
+        "path": "/v2/attempts/att_hd4dzk/rejoin",
+        "x_sim_time": "2027-01-20T04:51:00Z",
+        "headers": {
+          "X-Sim-Time": "2027-01-20T04:51:00Z",
+          "Content-Type": "application/json",
+          "X-Client-Version": "4.2.0",
+          "User-Agent": "curl/8.7.1",
+          "Accept": "*/*",
+          "Authorization": "Bearer <REDACTED:session51>",
+          "X-Device-Id": "laptop-B"
+        },
+        "request_body": {
+          "rejoin_token": "<REDACTED:rejoin53>",
+          "device": {
+            "os": "windows",
+            "fingerprint": "a3f9c1e7"
+          }
+        },
+        "status": 403,
+        "response": {
+          "error": {
+            "code": "DEVICE_MISMATCH",
+            "message": "Rejoin from a device that is not allowed"
+          }
+        },
+        "expected": {},
+        "check": "INFO",
+        "problems": [],
+        "transport_retries": []
+      },
+      {
+        "label": "proctor view",
+        "method": "GET",
+        "path": "/sandbox/attempts/att_hd4dzk",
+        "x_sim_time": "2027-01-20T04:51:01Z",
+        "headers": {
+          "X-Sim-Time": "2027-01-20T04:51:01Z",
+          "Content-Type": "application/json",
+          "X-Client-Version": "4.2.0",
+          "User-Agent": "curl/8.7.1",
+          "Accept": "*/*"
+        },
+        "request_body": null,
+        "status": 200,
+        "response": {
+          "attempt_id": "att_hd4dzk",
+          "candidate_id": "C-1",
+          "state": "DISCONNECTED",
+          "ends_at": "2027-01-20T05:30:00Z",
+          "rejoin_count": 1,
+          "rejoins_remaining": 2
+        },
+        "expected": {},
+        "check": "INFO",
+        "problems": [],
+        "transport_retries": []
+      }
+    ],
+    "notes": []
+  },
+  {
+    "case": "TC-22",
+    "title": "4th rejoin locks the attempt (new)",
+    "steps": [
+      {
+        "label": "reset",
+        "method": "POST",
+        "path": "/sandbox/reset",
+        "x_sim_time": "2027-01-20T04:00:00Z",
+        "headers": {
+          "X-Sim-Time": "2027-01-20T04:00:00Z",
+          "Content-Type": "application/json",
+          "X-Client-Version": "4.2.0",
+          "User-Agent": "curl/8.7.1",
+          "Accept": "*/*"
+        },
+        "request_body": null,
+        "status": 200,
+        "response": {
+          "reset": true,
+          "sim_time": "2027-01-20T04:00:00Z"
+        },
+        "expected": {},
+        "check": "INFO",
+        "problems": [],
+        "transport_retries": []
+      },
+      {
+        "label": "session C-1",
+        "method": "POST",
+        "path": "/sandbox/session",
+        "x_sim_time": "2027-01-20T04:00:00Z",
+        "headers": {
+          "X-Sim-Time": "2027-01-20T04:00:00Z",
+          "Content-Type": "application/json",
+          "X-Client-Version": "4.2.0",
+          "User-Agent": "curl/8.7.1",
+          "Accept": "*/*"
+        },
+        "request_body": {
+          "candidate_id": "C-1"
+        },
+        "status": 201,
+        "response": {
+          "session_token": "<REDACTED:session54>",
+          "candidate_id": "C-1",
+          "expires_at": "2027-01-20T06:00:00Z"
+        },
+        "expected": {},
+        "check": "INFO",
+        "problems": [],
+        "transport_retries": []
+      },
+      {
+        "label": "join",
+        "method": "POST",
+        "path": "/v2/exams/MOCK-101/attempts",
+        "x_sim_time": "2027-01-20T04:25:00Z",
+        "headers": {
+          "X-Sim-Time": "2027-01-20T04:25:00Z",
+          "Content-Type": "application/json",
+          "X-Client-Version": "4.2.0",
+          "User-Agent": "curl/8.7.1",
+          "Accept": "*/*",
+          "Authorization": "Bearer <REDACTED:session54>",
+          "X-Device-Id": "laptop-A",
+          "Idempotency-Key": "974d59de-5b0f-4334-94b4-ca574e4614e6"
+        },
+        "request_body": {
+          "candidate_id": "C-1",
+          "device": {
+            "os": "windows",
+            "fingerprint": "a3f9c1e7"
+          },
+          "consent": {
+            "recording": true
+          }
+        },
+        "status": 201,
+        "response": {
+          "attempt_id": "att_ts4dvc",
+          "state": "ACTIVE",
+          "clock_started_at": "2027-01-20T04:30:00Z",
+          "ends_at": "2027-01-20T05:30:00Z",
+          "rejoin_token": "<REDACTED:rejoin55>",
+          "rejoin_count": 0,
+          "rejoins_remaining": 3
+        },
+        "expected": {
+          "status": 201
+        },
+        "check": "PASS",
+        "problems": [],
+        "transport_retries": []
+      },
+      {
+        "label": "network-down",
+        "method": "POST",
+        "path": "/sandbox/attempts/att_ts4dvc/network-down",
+        "x_sim_time": "2027-01-20T04:30:05Z",
+        "headers": {
+          "X-Sim-Time": "2027-01-20T04:30:05Z",
+          "Content-Type": "application/json",
+          "X-Client-Version": "4.2.0",
+          "User-Agent": "curl/8.7.1",
+          "Accept": "*/*"
+        },
+        "request_body": null,
+        "status": 200,
+        "response": {
+          "attempt_id": "att_ts4dvc",
+          "network": "down",
+          "state": "ACTIVE",
+          "last_heartbeat_at": "2027-01-20T04:30:00Z"
+        },
+        "expected": {},
+        "check": "INFO",
+        "problems": [],
+        "transport_retries": []
+      },
+      {
+        "label": "rejoin #1",
+        "method": "POST",
+        "path": "/v2/attempts/att_ts4dvc/rejoin",
+        "x_sim_time": "2027-01-20T04:31:00Z",
+        "headers": {
+          "X-Sim-Time": "2027-01-20T04:31:00Z",
+          "Content-Type": "application/json",
+          "X-Client-Version": "4.2.0",
+          "User-Agent": "curl/8.7.1",
+          "Accept": "*/*",
+          "Authorization": "Bearer <REDACTED:session54>",
+          "X-Device-Id": "laptop-A"
+        },
+        "request_body": {
+          "rejoin_token": "<REDACTED:rejoin55>",
+          "device": {
+            "os": "windows",
+            "fingerprint": "a3f9c1e7"
+          }
+        },
+        "status": 200,
+        "response": {
+          "attempt_id": "att_ts4dvc",
+          "state": "ACTIVE",
+          "ends_at": "2027-01-20T05:30:00Z",
+          "rejoin_token": "<REDACTED:rejoin56>",
+          "rejoin_count": 1,
+          "rejoins_remaining": 2
+        },
+        "expected": {
+          "status": 200,
+          "fields": {
+            "state": "ACTIVE",
+            "rejoin_count": 1,
+            "rejoins_remaining": 2,
+            "ends_at": "2027-01-20T05:30:00Z",
+            "rejoin_token": "a new value (different from previous)"
+          }
+        },
+        "check": "PASS",
+        "problems": [],
+        "transport_retries": []
+      },
+      {
+        "label": "network-down",
+        "method": "POST",
+        "path": "/sandbox/attempts/att_ts4dvc/network-down",
+        "x_sim_time": "2027-01-20T04:35:05Z",
+        "headers": {
+          "X-Sim-Time": "2027-01-20T04:35:05Z",
+          "Content-Type": "application/json",
+          "X-Client-Version": "4.2.0",
+          "User-Agent": "curl/8.7.1",
+          "Accept": "*/*"
+        },
+        "request_body": null,
+        "status": 200,
+        "response": {
+          "attempt_id": "att_ts4dvc",
+          "network": "down",
+          "state": "ACTIVE",
+          "last_heartbeat_at": "2027-01-20T04:35:00Z"
+        },
+        "expected": {},
+        "check": "INFO",
+        "problems": [],
+        "transport_retries": []
+      },
+      {
+        "label": "rejoin #2",
+        "method": "POST",
+        "path": "/v2/attempts/att_ts4dvc/rejoin",
+        "x_sim_time": "2027-01-20T04:36:00Z",
+        "headers": {
+          "X-Sim-Time": "2027-01-20T04:36:00Z",
+          "Content-Type": "application/json",
+          "X-Client-Version": "4.2.0",
+          "User-Agent": "curl/8.7.1",
+          "Accept": "*/*",
+          "Authorization": "Bearer <REDACTED:session54>",
+          "X-Device-Id": "laptop-A"
+        },
+        "request_body": {
+          "rejoin_token": "<REDACTED:rejoin56>",
+          "device": {
+            "os": "windows",
+            "fingerprint": "a3f9c1e7"
+          }
+        },
+        "status": 200,
+        "response": {
+          "attempt_id": "att_ts4dvc",
+          "state": "ACTIVE",
+          "ends_at": "2027-01-20T05:30:00Z",
+          "rejoin_token": "<REDACTED:rejoin57>",
+          "rejoin_count": 2,
+          "rejoins_remaining": 1
+        },
+        "expected": {
+          "status": 200,
+          "fields": {
+            "state": "ACTIVE",
+            "rejoin_count": 2,
+            "rejoins_remaining": 1,
+            "ends_at": "2027-01-20T05:30:00Z",
+            "rejoin_token": "a new value (different from previous)"
+          }
+        },
+        "check": "PASS",
+        "problems": [],
+        "transport_retries": []
+      },
+      {
+        "label": "network-down",
+        "method": "POST",
+        "path": "/sandbox/attempts/att_ts4dvc/network-down",
+        "x_sim_time": "2027-01-20T04:40:05Z",
+        "headers": {
+          "X-Sim-Time": "2027-01-20T04:40:05Z",
+          "Content-Type": "application/json",
+          "X-Client-Version": "4.2.0",
+          "User-Agent": "curl/8.7.1",
+          "Accept": "*/*"
+        },
+        "request_body": null,
+        "status": 200,
+        "response": {
+          "attempt_id": "att_ts4dvc",
+          "network": "down",
+          "state": "ACTIVE",
+          "last_heartbeat_at": "2027-01-20T04:40:00Z"
+        },
+        "expected": {},
+        "check": "INFO",
+        "problems": [],
+        "transport_retries": []
+      },
+      {
+        "label": "rejoin #3",
+        "method": "POST",
+        "path": "/v2/attempts/att_ts4dvc/rejoin",
+        "x_sim_time": "2027-01-20T04:41:00Z",
+        "headers": {
+          "X-Sim-Time": "2027-01-20T04:41:00Z",
+          "Content-Type": "application/json",
+          "X-Client-Version": "4.2.0",
+          "User-Agent": "curl/8.7.1",
+          "Accept": "*/*",
+          "Authorization": "Bearer <REDACTED:session54>",
+          "X-Device-Id": "laptop-A"
+        },
+        "request_body": {
+          "rejoin_token": "<REDACTED:rejoin57>",
+          "device": {
+            "os": "windows",
+            "fingerprint": "a3f9c1e7"
+          }
+        },
+        "status": 423,
+        "response": {
+          "error": {
+            "code": "ATTEMPT_LOCKED",
+            "message": "Rejoin limit reached; attempt is locked"
+          }
+        },
+        "expected": {
+          "status": 200,
+          "fields": {
+            "state": "ACTIVE",
+            "rejoin_count": 3,
+            "rejoins_remaining": 0,
+            "ends_at": "2027-01-20T05:30:00Z",
+            "rejoin_token": "a new value (different from previous)"
+          }
+        },
+        "check": "FAIL",
+        "problems": [
+          "status 423 != 200",
+          "state='<missing>' expected 'ACTIVE'",
+          "rejoin_count='<missing>' expected 3",
+          "rejoins_remaining='<missing>' expected 0",
+          "ends_at='<missing>' expected '2027-01-20T05:30:00Z'",
+          "rejoin_token='<missing>' expected 'a new value (different from previous)'"
+        ],
+        "transport_retries": []
+      }
+    ],
+    "notes": [
+      "BLOCKED: cycle 3 rejoin failed"
+    ]
+  },
+  {
+    "case": "TC-23",
+    "title": "Other candidate's attempt -> 404 (new)",
+    "steps": [
+      {
+        "label": "reset",
+        "method": "POST",
+        "path": "/sandbox/reset",
+        "x_sim_time": "2027-01-20T04:00:00Z",
+        "headers": {
+          "X-Sim-Time": "2027-01-20T04:00:00Z",
+          "Content-Type": "application/json",
+          "X-Client-Version": "4.2.0",
+          "User-Agent": "curl/8.7.1",
+          "Accept": "*/*"
+        },
+        "request_body": null,
+        "status": 200,
+        "response": {
+          "reset": true,
+          "sim_time": "2027-01-20T04:00:00Z"
+        },
+        "expected": {},
+        "check": "INFO",
+        "problems": [],
+        "transport_retries": []
+      },
+      {
+        "label": "session C-1",
+        "method": "POST",
+        "path": "/sandbox/session",
+        "x_sim_time": "2027-01-20T04:00:00Z",
+        "headers": {
+          "X-Sim-Time": "2027-01-20T04:00:00Z",
+          "Content-Type": "application/json",
+          "X-Client-Version": "4.2.0",
+          "User-Agent": "curl/8.7.1",
+          "Accept": "*/*"
+        },
+        "request_body": {
+          "candidate_id": "C-1"
+        },
+        "status": 201,
+        "response": {
+          "session_token": "<REDACTED:session58>",
+          "candidate_id": "C-1",
+          "expires_at": "2027-01-20T06:00:00Z"
+        },
+        "expected": {},
+        "check": "INFO",
+        "problems": [],
+        "transport_retries": []
+      },
+      {
+        "label": "session C-2",
+        "method": "POST",
+        "path": "/sandbox/session",
+        "x_sim_time": "2027-01-20T04:00:01Z",
+        "headers": {
+          "X-Sim-Time": "2027-01-20T04:00:01Z",
+          "Content-Type": "application/json",
+          "X-Client-Version": "4.2.0",
+          "User-Agent": "curl/8.7.1",
+          "Accept": "*/*"
+        },
+        "request_body": {
+          "candidate_id": "C-2"
+        },
+        "status": 201,
+        "response": {
+          "session_token": "<REDACTED:session59>",
+          "candidate_id": "C-2",
+          "expires_at": "2027-01-20T06:00:01Z"
+        },
+        "expected": {},
+        "check": "INFO",
+        "problems": [],
+        "transport_retries": []
+      },
+      {
+        "label": "join",
+        "method": "POST",
+        "path": "/v2/exams/MOCK-101/attempts",
+        "x_sim_time": "2027-01-20T04:25:00Z",
+        "headers": {
+          "X-Sim-Time": "2027-01-20T04:25:00Z",
+          "Content-Type": "application/json",
+          "X-Client-Version": "4.2.0",
+          "User-Agent": "curl/8.7.1",
+          "Accept": "*/*",
+          "Authorization": "Bearer <REDACTED:session58>",
+          "X-Device-Id": "laptop-A",
+          "Idempotency-Key": "d46341dc-fb4e-4e9e-8285-5982fd6ef199"
+        },
+        "request_body": {
+          "candidate_id": "C-1",
+          "device": {
+            "os": "windows",
+            "fingerprint": "a3f9c1e7"
+          },
+          "consent": {
+            "recording": true
+          }
+        },
+        "status": 201,
+        "response": {
+          "attempt_id": "att_m34nkd",
+          "state": "ACTIVE",
+          "clock_started_at": "2027-01-20T04:30:00Z",
+          "ends_at": "2027-01-20T05:30:00Z",
+          "rejoin_token": "<REDACTED:rejoin60>",
+          "rejoin_count": 0,
+          "rejoins_remaining": 3
+        },
+        "expected": {
+          "status": 201
+        },
+        "check": "PASS",
+        "problems": [],
+        "transport_retries": []
+      },
+      {
+        "label": "C-2 heartbeat on C-1 attempt",
+        "method": "POST",
+        "path": "/v2/attempts/att_m34nkd/heartbeat",
+        "x_sim_time": "2027-01-20T04:26:00Z",
+        "headers": {
+          "X-Sim-Time": "2027-01-20T04:26:00Z",
+          "Content-Type": "application/json",
+          "X-Client-Version": "4.2.0",
+          "User-Agent": "curl/8.7.1",
+          "Accept": "*/*",
+          "Authorization": "Bearer <REDACTED:session59>"
+        },
+        "request_body": {
+          "seq": 1,
+          "sent_at": "2027-01-20T04:26:00Z"
+        },
+        "status": 404,
+        "response": {
+          "error": {
+            "code": "ATTEMPT_NOT_FOUND",
+            "message": "Attempt not found"
+          }
+        },
+        "expected": {
+          "status": 404,
+          "fields": {
+            "error.code": "ATTEMPT_NOT_FOUND"
+          }
+        },
+        "check": "PASS",
+        "problems": [],
+        "transport_retries": []
+      },
+      {
+        "label": "network-down",
+        "method": "POST",
+        "path": "/sandbox/attempts/att_m34nkd/network-down",
+        "x_sim_time": "2027-01-20T04:30:05Z",
+        "headers": {
+          "X-Sim-Time": "2027-01-20T04:30:05Z",
+          "Content-Type": "application/json",
+          "X-Client-Version": "4.2.0",
+          "User-Agent": "curl/8.7.1",
+          "Accept": "*/*"
+        },
+        "request_body": null,
+        "status": 200,
+        "response": {
+          "attempt_id": "att_m34nkd",
+          "network": "down",
+          "state": "ACTIVE",
+          "last_heartbeat_at": "2027-01-20T04:30:00Z"
+        },
+        "expected": {},
+        "check": "INFO",
+        "problems": [],
+        "transport_retries": []
+      },
+      {
+        "label": "C-2 rejoin on C-1 attempt (valid token)",
+        "method": "POST",
+        "path": "/v2/attempts/att_m34nkd/rejoin",
+        "x_sim_time": "2027-01-20T04:31:00Z",
+        "headers": {
+          "X-Sim-Time": "2027-01-20T04:31:00Z",
+          "Content-Type": "application/json",
+          "X-Client-Version": "4.2.0",
+          "User-Agent": "curl/8.7.1",
+          "Accept": "*/*",
+          "Authorization": "Bearer <REDACTED:session59>",
+          "X-Device-Id": "laptop-A"
+        },
+        "request_body": {
+          "rejoin_token": "<REDACTED:rejoin60>",
+          "device": {
+            "os": "windows",
+            "fingerprint": "a3f9c1e7"
+          }
+        },
+        "status": 404,
+        "response": {
+          "error": {
+            "code": "ATTEMPT_NOT_FOUND",
+            "message": "Attempt not found"
+          }
+        },
+        "expected": {
+          "status": 404,
+          "fields": {
+            "error.code": "ATTEMPT_NOT_FOUND"
+          }
+        },
+        "check": "PASS",
+        "problems": [],
+        "transport_retries": []
+      },
+      {
+        "label": "C-2 rejoin on non-existent id",
+        "method": "POST",
+        "path": "/v2/attempts/att_doesnotexist/rejoin",
+        "x_sim_time": "2027-01-20T04:31:02Z",
+        "headers": {
+          "X-Sim-Time": "2027-01-20T04:31:02Z",
+          "Content-Type": "application/json",
+          "X-Client-Version": "4.2.0",
+          "User-Agent": "curl/8.7.1",
+          "Accept": "*/*",
+          "Authorization": "Bearer <REDACTED:session59>",
+          "X-Device-Id": "laptop-A"
+        },
+        "request_body": {
+          "rejoin_token": "<REDACTED:rejoin60>",
+          "device": {
+            "os": "windows",
+            "fingerprint": "a3f9c1e7"
+          }
+        },
+        "status": 404,
+        "response": {
+          "error": {
+            "code": "ATTEMPT_NOT_FOUND",
+            "message": "Attempt not found"
+          }
+        },
+        "expected": {
+          "status": 404,
+          "fields": {
+            "error.code": "ATTEMPT_NOT_FOUND"
+          }
+        },
+        "check": "PASS",
+        "problems": [],
+        "transport_retries": []
+      },
+      {
+        "label": "proctor view",
+        "method": "GET",
+        "path": "/sandbox/attempts/att_m34nkd",
+        "x_sim_time": "2027-01-20T04:31:03Z",
+        "headers": {
+          "X-Sim-Time": "2027-01-20T04:31:03Z",
+          "Content-Type": "application/json",
+          "X-Client-Version": "4.2.0",
+          "User-Agent": "curl/8.7.1",
+          "Accept": "*/*"
+        },
+        "request_body": null,
+        "status": 200,
+        "response": {
+          "attempt_id": "att_m34nkd",
+          "candidate_id": "C-1",
+          "state": "DISCONNECTED",
+          "ends_at": "2027-01-20T05:30:00Z",
+          "rejoin_count": 0,
+          "rejoins_remaining": 3
+        },
+        "expected": {
+          "fields": {
+            "state": "DISCONNECTED",
+            "rejoin_count": 0
+          }
+        },
+        "check": "PASS",
+        "problems": [],
+        "transport_retries": []
+      },
+      {
+        "label": "C-1 rejoin, same token",
+        "method": "POST",
+        "path": "/v2/attempts/att_m34nkd/rejoin",
+        "x_sim_time": "2027-01-20T04:31:05Z",
+        "headers": {
+          "X-Sim-Time": "2027-01-20T04:31:05Z",
+          "Content-Type": "application/json",
+          "X-Client-Version": "4.2.0",
+          "User-Agent": "curl/8.7.1",
+          "Accept": "*/*",
+          "Authorization": "Bearer <REDACTED:session58>",
+          "X-Device-Id": "laptop-A"
+        },
+        "request_body": {
+          "rejoin_token": "<REDACTED:rejoin60>",
+          "device": {
+            "os": "windows",
+            "fingerprint": "a3f9c1e7"
+          }
+        },
+        "status": 200,
+        "response": {
+          "attempt_id": "att_m34nkd",
+          "state": "ACTIVE",
+          "ends_at": "2027-01-20T05:30:00Z",
+          "rejoin_token": "<REDACTED:rejoin61>",
+          "rejoin_count": 1,
+          "rejoins_remaining": 2
+        },
+        "expected": {
+          "status": 200,
+          "fields": {
+            "state": "ACTIVE",
+            "rejoin_count": 1,
+            "rejoins_remaining": 2,
+            "ends_at": "2027-01-20T05:30:00Z",
+            "rejoin_token": "a new value (different from previous)"
+          }
+        },
+        "check": "PASS",
+        "problems": [],
+        "transport_retries": []
+      }
+    ],
+    "notes": []
+  },
+  {
+    "case": "EXTRA",
+    "title": "Spec rules outside the 20 cases (risk matrix)",
+    "steps": [
+      {
+        "label": "reset",
+        "method": "POST",
+        "path": "/sandbox/reset",
+        "x_sim_time": "2027-01-20T04:00:00Z",
+        "headers": {
+          "X-Sim-Time": "2027-01-20T04:00:00Z",
+          "Content-Type": "application/json",
+          "X-Client-Version": "4.2.0",
+          "User-Agent": "curl/8.7.1",
+          "Accept": "*/*"
+        },
+        "request_body": null,
+        "status": 200,
+        "response": {
+          "reset": true,
+          "sim_time": "2027-01-20T04:00:00Z"
+        },
+        "expected": {},
+        "check": "INFO",
+        "problems": [],
+        "transport_retries": []
+      },
+      {
+        "label": "session C-1",
+        "method": "POST",
+        "path": "/sandbox/session",
+        "x_sim_time": "2027-01-20T04:00:00Z",
+        "headers": {
+          "X-Sim-Time": "2027-01-20T04:00:00Z",
+          "Content-Type": "application/json",
+          "X-Client-Version": "4.2.0",
+          "User-Agent": "curl/8.7.1",
+          "Accept": "*/*"
+        },
+        "request_body": {
+          "candidate_id": "C-1"
+        },
+        "status": 201,
+        "response": {
+          "session_token": "<REDACTED:session62>",
+          "candidate_id": "C-1",
+          "expires_at": "2027-01-20T06:00:00Z"
+        },
+        "expected": {},
+        "check": "INFO",
+        "problems": [],
+        "transport_retries": []
+      },
+      {
+        "label": "join 09:49:59 IST (before lobby)",
+        "method": "POST",
+        "path": "/v2/exams/MOCK-101/attempts",
+        "x_sim_time": "2027-01-20T04:19:59Z",
+        "headers": {
+          "X-Sim-Time": "2027-01-20T04:19:59Z",
+          "Content-Type": "application/json",
+          "X-Client-Version": "4.2.0",
+          "User-Agent": "curl/8.7.1",
+          "Accept": "*/*",
+          "Authorization": "Bearer <REDACTED:session62>",
+          "X-Device-Id": "laptop-A",
+          "Idempotency-Key": "d2347e6c-23cf-4ded-8d1b-6f1ae7df9dbd"
+        },
+        "request_body": {
+          "candidate_id": "C-1",
+          "device": {
+            "os": "windows",
+            "fingerprint": "a3f9c1e7"
+          },
+          "consent": {
+            "recording": true
+          }
+        },
+        "status": 425,
+        "response": {
+          "error": {
+            "code": "JOIN_TOO_EARLY",
+            "message": "The lobby is not open yet",
+            "details": {
+              "opens_at": "2027-01-20T04:20:00Z"
+            }
+          }
+        },
+        "expected": {
+          "status": 425,
+          "fields": {
+            "error.code": "JOIN_TOO_EARLY",
+            "error.details.opens_at": "2027-01-20T04:20:00Z"
+          }
+        },
+        "check": "PASS",
+        "problems": [],
+        "transport_retries": []
+      },
+      {
+        "label": "join 09:50:00 IST (lobby opens)",
+        "method": "POST",
+        "path": "/v2/exams/MOCK-101/attempts",
+        "x_sim_time": "2027-01-20T04:20:00Z",
+        "headers": {
+          "X-Sim-Time": "2027-01-20T04:20:00Z",
+          "Content-Type": "application/json",
+          "X-Client-Version": "4.2.0",
+          "User-Agent": "curl/8.7.1",
+          "Accept": "*/*",
+          "Authorization": "Bearer <REDACTED:session62>",
+          "X-Device-Id": "laptop-A",
+          "Idempotency-Key": "edeaf997-0477-4c17-82e2-a8cfa84e583d"
+        },
+        "request_body": {
+          "candidate_id": "C-1",
+          "device": {
+            "os": "windows",
+            "fingerprint": "a3f9c1e7"
+          },
+          "consent": {
+            "recording": true
+          }
+        },
+        "status": 201,
+        "response": {
+          "attempt_id": "att_qbukq7",
+          "state": "ACTIVE",
+          "clock_started_at": "2027-01-20T04:30:00Z",
+          "ends_at": "2027-01-20T05:30:00Z",
+          "rejoin_token": "<REDACTED:rejoin63>",
+          "rejoin_count": 0,
+          "rejoins_remaining": 3
+        },
+        "expected": {
+          "status": 201,
+          "fields": {
+            "clock_started_at": "2027-01-20T04:30:00Z",
+            "ends_at": "2027-01-20T05:30:00Z"
+          }
+        },
+        "check": "PASS",
+        "problems": [],
+        "transport_retries": []
+      },
+      {
+        "label": "reset",
+        "method": "POST",
+        "path": "/sandbox/reset",
+        "x_sim_time": "2027-01-20T04:00:00Z",
+        "headers": {
+          "X-Sim-Time": "2027-01-20T04:00:00Z",
+          "Content-Type": "application/json",
+          "X-Client-Version": "4.2.0",
+          "User-Agent": "curl/8.7.1",
+          "Accept": "*/*"
+        },
+        "request_body": null,
+        "status": 200,
+        "response": {
+          "reset": true,
+          "sim_time": "2027-01-20T04:00:00Z"
+        },
+        "expected": {},
+        "check": "INFO",
+        "problems": [],
+        "transport_retries": []
+      },
+      {
+        "label": "session C-1",
+        "method": "POST",
+        "path": "/sandbox/session",
+        "x_sim_time": "2027-01-20T04:00:00Z",
+        "headers": {
+          "X-Sim-Time": "2027-01-20T04:00:00Z",
+          "Content-Type": "application/json",
+          "X-Client-Version": "4.2.0",
+          "User-Agent": "curl/8.7.1",
+          "Accept": "*/*"
+        },
+        "request_body": {
+          "candidate_id": "C-1"
+        },
+        "status": 201,
+        "response": {
+          "session_token": "<REDACTED:session64>",
+          "candidate_id": "C-1",
+          "expires_at": "2027-01-20T06:00:00Z"
+        },
+        "expected": {},
+        "check": "INFO",
+        "problems": [],
+        "transport_retries": []
+      },
+      {
+        "label": "join without consent",
+        "method": "POST",
+        "path": "/v2/exams/MOCK-101/attempts",
+        "x_sim_time": "2027-01-20T04:25:00Z",
+        "headers": {
+          "X-Sim-Time": "2027-01-20T04:25:00Z",
+          "Content-Type": "application/json",
+          "X-Client-Version": "4.2.0",
+          "User-Agent": "curl/8.7.1",
+          "Accept": "*/*",
+          "Authorization": "Bearer <REDACTED:session64>",
+          "X-Device-Id": "laptop-A",
+          "Idempotency-Key": "b1462e0c-52fc-4d74-8369-f4ad82077a34"
+        },
+        "request_body": {
+          "candidate_id": "C-1",
+          "device": {
+            "os": "windows",
+            "fingerprint": "a3f9c1e7"
+          },
+          "consent": {
+            "recording": false
+          }
+        },
+        "status": 400,
+        "response": {
+          "error": {
+            "code": "CONSENT_REQUIRED",
+            "message": "Recording consent is required"
+          }
+        },
+        "expected": {
+          "status": 400,
+          "fields": {
+            "error.code": "CONSENT_REQUIRED"
+          }
+        },
+        "check": "PASS",
+        "problems": [],
+        "transport_retries": []
+      },
+      {
+        "label": "join with client 3.9.9",
+        "method": "POST",
+        "path": "/v2/exams/MOCK-101/attempts",
+        "x_sim_time": "2027-01-20T04:25:02Z",
+        "headers": {
+          "X-Sim-Time": "2027-01-20T04:25:02Z",
+          "Content-Type": "application/json",
+          "X-Client-Version": "3.9.9",
+          "User-Agent": "curl/8.7.1",
+          "Accept": "*/*",
+          "Authorization": "Bearer <REDACTED:session64>",
+          "X-Device-Id": "laptop-A",
+          "Idempotency-Key": "70fa22a3-5800-4d33-b46c-b0810654834a"
+        },
+        "request_body": {
+          "candidate_id": "C-1",
+          "device": {
+            "os": "windows",
+            "fingerprint": "a3f9c1e7"
+          },
+          "consent": {
+            "recording": true
+          }
+        },
+        "status": 426,
+        "response": {
+          "error": {
+            "code": "CLIENT_UPGRADE_REQUIRED",
+            "message": "Client version is no longer supported",
+            "details": {
+              "minimum_version": "4.0.0"
+            }
+          }
+        },
+        "expected": {
+          "status": 426,
+          "fields": {
+            "error.code": "CLIENT_UPGRADE_REQUIRED"
+          }
+        },
+        "check": "PASS",
+        "problems": [],
+        "transport_retries": []
+      },
+      {
+        "label": "reset",
+        "method": "POST",
+        "path": "/sandbox/reset",
+        "x_sim_time": "2027-01-20T04:00:00Z",
+        "headers": {
+          "X-Sim-Time": "2027-01-20T04:00:00Z",
+          "Content-Type": "application/json",
+          "X-Client-Version": "4.2.0",
+          "User-Agent": "curl/8.7.1",
+          "Accept": "*/*"
+        },
+        "request_body": null,
+        "status": 200,
+        "response": {
+          "reset": true,
+          "sim_time": "2027-01-20T04:00:00Z"
+        },
+        "expected": {},
+        "check": "INFO",
+        "problems": [],
+        "transport_retries": []
+      },
+      {
+        "label": "session C-1",
+        "method": "POST",
+        "path": "/sandbox/session",
+        "x_sim_time": "2027-01-20T04:00:00Z",
+        "headers": {
+          "X-Sim-Time": "2027-01-20T04:00:00Z",
+          "Content-Type": "application/json",
+          "X-Client-Version": "4.2.0",
+          "User-Agent": "curl/8.7.1",
+          "Accept": "*/*"
+        },
+        "request_body": {
+          "candidate_id": "C-1"
+        },
+        "status": 201,
+        "response": {
+          "session_token": "<REDACTED:session65>",
+          "candidate_id": "C-1",
+          "expires_at": "2027-01-20T06:00:00Z"
+        },
+        "expected": {},
+        "check": "INFO",
+        "problems": [],
+        "transport_retries": []
+      },
+      {
+        "label": "join",
+        "method": "POST",
+        "path": "/v2/exams/MOCK-101/attempts",
+        "x_sim_time": "2027-01-20T04:25:00Z",
+        "headers": {
+          "X-Sim-Time": "2027-01-20T04:25:00Z",
+          "Content-Type": "application/json",
+          "X-Client-Version": "4.2.0",
+          "User-Agent": "curl/8.7.1",
+          "Accept": "*/*",
+          "Authorization": "Bearer <REDACTED:session65>",
+          "X-Device-Id": "laptop-A",
+          "Idempotency-Key": "0db1fc95-b866-42f7-83b1-3e74f6d4aa5c"
+        },
+        "request_body": {
+          "candidate_id": "C-1",
+          "device": {
+            "os": "windows",
+            "fingerprint": "a3f9c1e7"
+          },
+          "consent": {
+            "recording": true
+          }
+        },
+        "status": 201,
+        "response": {
+          "attempt_id": "att_pikkut",
+          "state": "ACTIVE",
+          "clock_started_at": "2027-01-20T04:30:00Z",
+          "ends_at": "2027-01-20T05:30:00Z",
+          "rejoin_token": "<REDACTED:rejoin66>",
+          "rejoin_count": 0,
+          "rejoins_remaining": 3
+        },
+        "expected": {
+          "status": 201
+        },
+        "check": "PASS",
+        "problems": [],
+        "transport_retries": []
+      },
+      {
+        "label": "network-down",
+        "method": "POST",
+        "path": "/sandbox/attempts/att_pikkut/network-down",
+        "x_sim_time": "2027-01-20T04:50:05Z",
+        "headers": {
+          "X-Sim-Time": "2027-01-20T04:50:05Z",
+          "Content-Type": "application/json",
+          "X-Client-Version": "4.2.0",
+          "User-Agent": "curl/8.7.1",
+          "Accept": "*/*"
+        },
+        "request_body": null,
+        "status": 200,
+        "response": {
+          "attempt_id": "att_pikkut",
+          "network": "down",
+          "state": "ACTIVE",
+          "last_heartbeat_at": "2027-01-20T04:50:00Z"
+        },
+        "expected": {},
+        "check": "INFO",
+        "problems": [],
+        "transport_retries": []
+      },
+      {
+        "label": "heartbeat seq 5",
+        "method": "POST",
+        "path": "/v2/attempts/att_pikkut/heartbeat",
+        "x_sim_time": "2027-01-20T04:50:15Z",
+        "headers": {
+          "X-Sim-Time": "2027-01-20T04:50:15Z",
+          "Content-Type": "application/json",
+          "X-Client-Version": "4.2.0",
+          "User-Agent": "curl/8.7.1",
+          "Accept": "*/*",
+          "Authorization": "Bearer <REDACTED:session65>"
+        },
+        "request_body": {
+          "seq": 5,
+          "sent_at": "2027-01-20T04:50:15Z"
+        },
+        "status": 200,
+        "response": {
+          "accepted": true,
+          "server_time": "2027-01-20T04:50:15Z",
+          "state": "ACTIVE",
+          "ends_at": "2027-01-20T05:30:00Z"
+        },
+        "expected": {
+          "status": 200,
+          "fields": {
+            "accepted": true
+          }
+        },
+        "check": "PASS",
+        "problems": [],
+        "transport_retries": []
+      },
+      {
+        "label": "duplicate seq 5",
+        "method": "POST",
+        "path": "/v2/attempts/att_pikkut/heartbeat",
+        "x_sim_time": "2027-01-20T04:50:25Z",
+        "headers": {
+          "X-Sim-Time": "2027-01-20T04:50:25Z",
+          "Content-Type": "application/json",
+          "X-Client-Version": "4.2.0",
+          "User-Agent": "curl/8.7.1",
+          "Accept": "*/*",
+          "Authorization": "Bearer <REDACTED:session65>"
+        },
+        "request_body": {
+          "seq": 5,
+          "sent_at": "2027-01-20T04:50:25Z"
+        },
+        "status": 200,
+        "response": {
+          "accepted": false,
+          "server_time": "2027-01-20T04:50:25Z",
+          "state": "ACTIVE",
+          "ends_at": "2027-01-20T05:30:00Z"
+        },
+        "expected": {
+          "status": 200,
+          "fields": {
+            "accepted": false
+          }
+        },
+        "check": "PASS",
+        "problems": [],
+        "transport_retries": []
+      },
+      {
+        "label": "lower seq 3",
+        "method": "POST",
+        "path": "/v2/attempts/att_pikkut/heartbeat",
+        "x_sim_time": "2027-01-20T04:50:35Z",
+        "headers": {
+          "X-Sim-Time": "2027-01-20T04:50:35Z",
+          "Content-Type": "application/json",
+          "X-Client-Version": "4.2.0",
+          "User-Agent": "curl/8.7.1",
+          "Accept": "*/*",
+          "Authorization": "Bearer <REDACTED:session65>"
+        },
+        "request_body": {
+          "seq": 3,
+          "sent_at": "2027-01-20T04:50:35Z"
+        },
+        "status": 200,
+        "response": {
+          "accepted": false,
+          "server_time": "2027-01-20T04:50:35Z",
+          "state": "ACTIVE",
+          "ends_at": "2027-01-20T05:30:00Z"
+        },
+        "expected": {
+          "status": 200,
+          "fields": {
+            "accepted": false
+          }
+        },
+        "check": "PASS",
+        "problems": [],
+        "transport_retries": []
+      },
+      {
+        "label": "before mark (last accepted 10:20:15)",
+        "method": "GET",
+        "path": "/sandbox/attempts/att_pikkut",
+        "x_sim_time": "2027-01-20T04:50:44Z",
+        "headers": {
+          "X-Sim-Time": "2027-01-20T04:50:44Z",
+          "Content-Type": "application/json",
+          "X-Client-Version": "4.2.0",
+          "User-Agent": "curl/8.7.1",
+          "Accept": "*/*"
+        },
+        "request_body": null,
+        "status": 200,
+        "response": {
+          "attempt_id": "att_pikkut",
+          "candidate_id": "C-1",
+          "state": "ACTIVE",
+          "ends_at": "2027-01-20T05:30:00Z",
+          "rejoin_count": 0,
+          "rejoins_remaining": 3
+        },
+        "expected": {
+          "fields": {
+            "state": "ACTIVE"
+          }
+        },
+        "check": "PASS",
+        "problems": [],
+        "transport_retries": []
+      },
+      {
+        "label": "after mark (non-accepted beats must not count)",
+        "method": "GET",
+        "path": "/sandbox/attempts/att_pikkut",
+        "x_sim_time": "2027-01-20T04:50:46Z",
+        "headers": {
+          "X-Sim-Time": "2027-01-20T04:50:46Z",
+          "Content-Type": "application/json",
+          "X-Client-Version": "4.2.0",
+          "User-Agent": "curl/8.7.1",
+          "Accept": "*/*"
+        },
+        "request_body": null,
+        "status": 200,
+        "response": {
+          "attempt_id": "att_pikkut",
+          "candidate_id": "C-1",
+          "state": "DISCONNECTED",
+          "ends_at": "2027-01-20T05:30:00Z",
+          "rejoin_count": 0,
+          "rejoins_remaining": 3
+        },
+        "expected": {
+          "fields": {
+            "state": "DISCONNECTED"
+          }
+        },
+        "check": "PASS",
+        "problems": [],
+        "transport_retries": []
+      },
+      {
+        "label": "reset",
+        "method": "POST",
+        "path": "/sandbox/reset",
+        "x_sim_time": "2027-01-20T04:00:00Z",
+        "headers": {
+          "X-Sim-Time": "2027-01-20T04:00:00Z",
+          "Content-Type": "application/json",
+          "X-Client-Version": "4.2.0",
+          "User-Agent": "curl/8.7.1",
+          "Accept": "*/*"
+        },
+        "request_body": null,
+        "status": 200,
+        "response": {
+          "reset": true,
+          "sim_time": "2027-01-20T04:00:00Z"
+        },
+        "expected": {},
+        "check": "INFO",
+        "problems": [],
+        "transport_retries": []
+      },
+      {
+        "label": "session C-1",
+        "method": "POST",
+        "path": "/sandbox/session",
+        "x_sim_time": "2027-01-20T04:00:00Z",
+        "headers": {
+          "X-Sim-Time": "2027-01-20T04:00:00Z",
+          "Content-Type": "application/json",
+          "X-Client-Version": "4.2.0",
+          "User-Agent": "curl/8.7.1",
+          "Accept": "*/*"
+        },
+        "request_body": {
+          "candidate_id": "C-1"
+        },
+        "status": 201,
+        "response": {
+          "session_token": "<REDACTED:session67>",
+          "candidate_id": "C-1",
+          "expires_at": "2027-01-20T06:00:00Z"
+        },
+        "expected": {},
+        "check": "INFO",
+        "problems": [],
+        "transport_retries": []
+      },
+      {
+        "label": "join",
+        "method": "POST",
+        "path": "/v2/exams/MOCK-101/attempts",
+        "x_sim_time": "2027-01-20T04:25:00Z",
+        "headers": {
+          "X-Sim-Time": "2027-01-20T04:25:00Z",
+          "Content-Type": "application/json",
+          "X-Client-Version": "4.2.0",
+          "User-Agent": "curl/8.7.1",
+          "Accept": "*/*",
+          "Authorization": "Bearer <REDACTED:session67>",
+          "X-Device-Id": "laptop-A",
+          "Idempotency-Key": "a85cf83d-3c77-4d3d-969c-e0f133596c74"
+        },
+        "request_body": {
+          "candidate_id": "C-1",
+          "device": {
+            "os": "windows",
+            "fingerprint": "a3f9c1e7"
+          },
+          "consent": {
+            "recording": true
+          }
+        },
+        "status": 201,
+        "response": {
+          "attempt_id": "att_3qac8v",
+          "state": "ACTIVE",
+          "clock_started_at": "2027-01-20T04:30:00Z",
+          "ends_at": "2027-01-20T05:30:00Z",
+          "rejoin_token": "<REDACTED:rejoin68>",
+          "rejoin_count": 0,
+          "rejoins_remaining": 3
+        },
+        "expected": {
+          "status": 201
+        },
+        "check": "PASS",
+        "problems": [],
+        "transport_retries": []
+      },
+      {
+        "label": "proctor terminate",
+        "method": "POST",
+        "path": "/sandbox/proctor/attempts/att_3qac8v/terminate",
+        "x_sim_time": "2027-01-20T04:40:00Z",
+        "headers": {
+          "X-Sim-Time": "2027-01-20T04:40:00Z",
+          "Content-Type": "application/json",
+          "X-Client-Version": "4.2.0",
+          "User-Agent": "curl/8.7.1",
+          "Accept": "*/*"
+        },
+        "request_body": null,
+        "status": 200,
+        "response": {
+          "attempt_id": "att_3qac8v",
+          "action": "terminate",
+          "state": "TERMINATED"
+        },
+        "expected": {},
+        "check": "INFO",
+        "problems": [],
+        "transport_retries": []
+      },
+      {
+        "label": "heartbeat seq 1",
+        "method": "POST",
+        "path": "/v2/attempts/att_3qac8v/heartbeat",
+        "x_sim_time": "2027-01-20T04:40:05Z",
+        "headers": {
+          "X-Sim-Time": "2027-01-20T04:40:05Z",
+          "Content-Type": "application/json",
+          "X-Client-Version": "4.2.0",
+          "User-Agent": "curl/8.7.1",
+          "Accept": "*/*",
+          "Authorization": "Bearer <REDACTED:session67>"
+        },
+        "request_body": {
+          "seq": 1,
+          "sent_at": "2027-01-20T04:40:05Z"
+        },
+        "status": 409,
+        "response": {
+          "error": {
+            "code": "ATTEMPT_CLOSED",
+            "message": "Attempt is closed",
+            "details": {
+              "state": "TERMINATED"
+            }
+          }
+        },
+        "expected": {
+          "status": 409,
+          "fields": {
+            "error.code": "ATTEMPT_CLOSED"
+          }
+        },
+        "check": "PASS",
+        "problems": [],
+        "transport_retries": [
+          "CLIENT ERROR: <urlopen error [Errno 54] Connection reset by peer>"
+        ]
+      },
+      {
+        "label": "rejoin after TERMINATED",
+        "method": "POST",
+        "path": "/v2/attempts/att_3qac8v/rejoin",
+        "x_sim_time": "2027-01-20T04:40:10Z",
+        "headers": {
+          "X-Sim-Time": "2027-01-20T04:40:10Z",
+          "Content-Type": "application/json",
+          "X-Client-Version": "4.2.0",
+          "User-Agent": "curl/8.7.1",
+          "Accept": "*/*",
+          "Authorization": "Bearer <REDACTED:session67>",
+          "X-Device-Id": "laptop-A"
+        },
+        "request_body": {
+          "rejoin_token": "<REDACTED:rejoin68>",
+          "device": {
+            "os": "windows",
+            "fingerprint": "a3f9c1e7"
+          }
+        },
+        "status": 409,
+        "response": {
+          "error": {
+            "code": "ATTEMPT_CLOSED",
+            "message": "Attempt is closed",
+            "details": {
+              "state": "TERMINATED"
+            }
+          }
+        },
+        "expected": {
+          "status": 409,
+          "fields": {
+            "error.code": "ATTEMPT_CLOSED",
+            "error.details.state": "TERMINATED"
+          }
+        },
+        "check": "PASS",
+        "problems": [],
+        "transport_retries": []
+      },
+      {
+        "label": "join new key after TERMINATED",
+        "method": "POST",
+        "path": "/v2/exams/MOCK-101/attempts",
+        "x_sim_time": "2027-01-20T04:40:15Z",
+        "headers": {
+          "X-Sim-Time": "2027-01-20T04:40:15Z",
+          "Content-Type": "application/json",
+          "X-Client-Version": "4.2.0",
+          "User-Agent": "curl/8.7.1",
+          "Accept": "*/*",
+          "Authorization": "Bearer <REDACTED:session67>",
+          "X-Device-Id": "laptop-A",
+          "Idempotency-Key": "be998707-053d-4487-9194-840adba4d957"
+        },
+        "request_body": {
+          "candidate_id": "C-1",
+          "device": {
+            "os": "windows",
+            "fingerprint": "a3f9c1e7"
+          },
+          "consent": {
+            "recording": true
+          }
+        },
+        "status": 409,
+        "response": {
+          "error": {
+            "code": "ATTEMPT_CLOSED",
+            "message": "Attempt is closed",
+            "details": {
+              "state": "TERMINATED"
+            }
+          }
+        },
+        "expected": {
+          "status": 409,
+          "fields": {
+            "error.code": "ATTEMPT_CLOSED"
+          }
+        },
+        "check": "PASS",
+        "problems": [],
+        "transport_retries": []
+      }
+    ],
+    "notes": []
+  }
+]
